@@ -26,6 +26,7 @@ try {
   } as unknown as ScopeLockRecord;
   const registration=createCodeIntelligenceToolRegistrations({workspaces},lock)[0]!;
   assert.equal(registration.descriptor.id,CODE_INTELLIGENCE_TOOL_ID);
+  assert.match(registration.descriptor.id,/^tool:[a-z0-9]+(?:[._-][a-z0-9]+)*$/);
   assert.equal(registration.descriptor.mutating,false);
   assert.deepEqual(registration.descriptor.requiredCapabilities,['READ']);
   const ctx={
