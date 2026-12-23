@@ -3363,7 +3363,7 @@
   "codeIntelligenceAuthority": {
     "minimumBuild": 73,
     "schema": "gd-code-intelligence/1",
-    "toolId": "code-intelligence.query",
+    "toolId": "tool:code-intelligence.query",
     "readCapabilityOnly": true,
     "registeredWorkspaceRequired": true,
     "sourceGrounded": true,
