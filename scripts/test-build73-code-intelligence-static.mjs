@@ -12,6 +12,7 @@ assert.equal(local.version,'0.0.73');
 assert.equal(pkg.version,'0.0.73');
 assert.equal(pkg.name,'@github-decrypter/code-intelligence');
 assert.equal(policy.phaseGates.codeIntelligenceBuild,73);
+assert.equal(policy.codeIntelligenceAuthority.toolId,'tool:code-intelligence.query');
 assert.equal(policy.packageRules[pkg.name].environmentNeutral,true);
 assert.deepEqual(policy.packageRules[pkg.name].allowedWorkspaceDependencies,[]);
 assert.ok(policy.appRules[local.name].allowedWorkspaceDependencies.includes(pkg.name));
