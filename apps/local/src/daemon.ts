@@ -25,6 +25,7 @@ import { createProjectMemoryStore, type ProjectMemoryStore } from './project-mem
 import { createProductContractStore, type ProductContractStore } from './product-contract-store.js';
 import { createPreviewBrowserRuntime, type PreviewBrowserRuntime } from './preview-browser-runtime.js';
 import { createCodeIntelligenceToolRegistrations } from './code-intelligence-runtime.js';
+import { createTerminalToolRegistrations } from './terminal-runtime.js';
 import type { ScopeLockRecord } from '@github-decrypter/scope/lock';
 import type { ToolRegistration } from '@github-decrypter/tools';
 import { createCrashPowerRecovery, type CrashPowerRecovery } from './recovery-engine.js';
@@ -181,6 +182,7 @@ export class LocalRuntimeDaemon {
     return Object.freeze([
       ...this.#previewBrowser.createToolRegistrations(scopeLock),
       ...createCodeIntelligenceToolRegistrations({ workspaces: this.#workspaces }, scopeLock),
+      ...createTerminalToolRegistrations({ workspaces: this.#workspaces }, scopeLock),
     ]);
   }
   get git(): GitRuntime { return this.#git; }

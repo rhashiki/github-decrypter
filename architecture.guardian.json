@@ -1,6 +1,6 @@
 {
   "schema": "gd-architecture-guardian/1",
-  "currentBuild": 74,
+  "currentBuild": 75,
   "product": "GitHub Decrypter",
   "namespace": "gd-",
   "authorities": [
@@ -1985,7 +1985,8 @@
     "developerConsoleBuild": 71,
     "problemsDiagnosticsBuild": 72,
     "codeIntelligenceBuild": 73,
-    "diffViewerBuild": 74
+    "diffViewerBuild": 74,
+    "terminalBuild": 75
   },
   "legacyMigrationRoots": [
     "core",
@@ -3405,5 +3406,44 @@
     "sourceGrounded": true,
     "previewMayBeTruncated": true,
     "unverifiedRuntimeChanges": false
+  },
+  "terminalAuthority": {
+    "minimumBuild": 75,
+    "schema": "gd-terminal-execution/1",
+    "runtimeSource": "apps/local/src/terminal-runtime.ts",
+    "toolId": "tool:terminal.execute",
+    "toolRuntimeRequired": true,
+    "scopeLockRequired": true,
+    "scopeMutationAccess": "execute",
+    "requiredCapabilities": [
+      "READ",
+      "WRITE",
+      "EXECUTE",
+      "NETWORK",
+      "DATABASE_WRITE",
+      "GIT_WRITE",
+      "DESTRUCTIVE",
+      "SECRETS"
+    ],
+    "registeredWorkspaceRequired": true,
+    "directProcessOnly": true,
+    "shellExecution": false,
+    "stdin": false,
+    "inheritEnvironment": false,
+    "inheritedSecrets": false,
+    "workspaceWorkingDirectory": true,
+    "filesystemConfinement": false,
+    "networkConfinement": false,
+    "processTreeConfinement": false,
+    "directStudioExecutionTransport": false,
+    "maxArgs": 64,
+    "maxArgumentCharacters": 4096,
+    "maxOutputBytesPerStream": 131072,
+    "defaultTimeoutMs": 30000,
+    "maxTimeoutMs": 120000,
+    "capabilityGrantAuthority": false,
+    "approvalAuthority": false,
+    "validationAuthority": false,
+    "releaseAuthority": false
   }
 }
