@@ -22,7 +22,7 @@ import {
 import type { ScopeLockRecord } from '@github-decrypter/scope/lock';
 import type { WorkspaceManager } from './workspace-manager.js';
 
-export const CODE_INTELLIGENCE_TOOL_ID = 'code-intelligence.query' as const;
+export const CODE_INTELLIGENCE_TOOL_ID = 'tool:code-intelligence.query' as const;
 const MAX_FILES_PER_READ = 64;
 const MAX_PATH = 2048;
 const SOURCE_SUFFIX = /\.(?:[cm]?[jt]s|[jt]sx)$/i;
