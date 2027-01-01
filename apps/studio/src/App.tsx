@@ -17,6 +17,7 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { EnvironmentDoctor, type EnvironmentDoctorOutcome } from './EnvironmentDoctor.js';
 import { JobsCenter } from './JobsCenter.js';
+const IntelligentUndo = lazy(() => import('./IntelligentUndo.js').then(m => ({ default: m.IntelligentUndo })));
 const TransactionHistory = lazy(() => import('./TransactionHistory.js').then(m => ({ default: m.TransactionHistory })));
 const CodeExplorer = lazy(() => import('./CodeExplorer.js').then((module) => ({ default: module.CodeExplorer })));
 const DiffViewer = lazy(() => import('./DiffViewer.js').then((module) => ({ default: module.DiffViewer })));
@@ -44,7 +45,7 @@ const FUTURE_MODES = Object.freeze([
   { label: 'Workflow', detail: 'Planned' },
 ]);
 
-type WorkspaceSurface = 'overview' | 'jobs' | 'code' | 'diff' | 'history';
+type WorkspaceSurface = 'overview' | 'jobs' | 'code' | 'diff' | 'history' | 'undo';
 
 function runtimeStatusLabel(outcome: EnvironmentDoctorOutcome): string {
   if (outcome === 'ready') return 'Diagnostic ready';
@@ -92,7 +93,7 @@ export function StudioApp() {
           ? 'Code Explorer · scratchpad'
           : workspaceSurface === 'diff'
             ? 'Diff Viewer · local comparison'
-            : workspaceSurface === 'history' ? 'Transaction Ledger' : 'Overview';
+            : workspaceSurface === 'history' ? 'Transaction Ledger' : workspaceSurface === 'undo' ? 'Intelligent Undo' : 'Overview';
 
   function retakeOnboarding(): void {
     setProfile(null);
@@ -207,6 +208,11 @@ export function StudioApp() {
             setWorkspaceSurface('history');
           }}>
           <span aria-hidden="true">◷</span><span className="studio-visually-hidden">Transaction Ledger</span>
+        </button>
+        <button className={workspaceSurface === 'undo' ? 'studio-activity-item is-active' : 'studio-activity-item'}
+          type="button" disabled={!workspaceReady} aria-current={workspaceSurface === 'undo' ? 'page' : undefined}
+          title="Intelligent Undo" onClick={() => setWorkspaceSurface('undo')}>
+          <span aria-hidden="true">↶</span><span className="studio-visually-hidden">Intelligent Undo</span>
         </button>
         <button className="studio-activity-item" type="button" disabled title="Live Preview · Build 68">
           <span aria-hidden="true">◫</span>
@@ -327,6 +333,8 @@ export function StudioApp() {
               onOutcome={setEnvironmentDoctorOutcome}
               onContinue={() => setEnvironmentDoctorComplete(true)}
             />
+          ) : workspaceSurface === 'undo' ? (
+            <Suspense fallback={<div role="status">Loading Intelligent Undo…</div>}><IntelligentUndo /></Suspense>
           ) : workspaceSurface === 'history' ? (
             <Suspense fallback={<div role="status">Loading history…</div>}><TransactionHistory /></Suspense>
           ) : workspaceSurface === 'jobs' ? (

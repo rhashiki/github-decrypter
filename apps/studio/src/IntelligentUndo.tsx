@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { planUndo, type UndoPlan } from './intelligent-undo.js';
+import { compareExplicitTexts, unifiedDiffPreview, DIFF_VIEWER_MAX_CHARACTERS } from './diff-viewer-model.js';
+import './intelligent-undo.css';
+
+const fields = ['Before AI', 'After AI', 'Current'] as const;
+const sample = [
+  'const title = "Welcome";\nconst theme = "dark";\n',
+  'const title = "Hello";\nconst theme = "dark";\n',
+  'const title = "Hello";\nconst theme = "light";\n',
+];
+const reasons = {
+  ambiguous: 'Repeated lines have more than one possible match.',
+  overlap: 'A later edit touches the same lines as the proposed reversal.',
+  'line-ending': 'Reversing this edit could join separate lines.',
+};
+type Input = { text: string; name: string };
+
+export function IntelligentUndo() {
+  const [inputs, setInputs] = useState<(Input | undefined)[]>([]);
+  const [plan, setPlan] = useState<UndoPlan>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const ready = fields.every((_, i) => inputs[i] !== undefined);
+  function reset(next: (Input | undefined)[]) {
+    setInputs(next); setPlan(undefined); setError('');
+  }
+  function update(i: number, text: string, name = 'Pasted text') {
+    const next = inputs.slice();
+    next[i] = { text, name };
+    reset(next);
+  }
+  async function read(i: number, file: File) {
+    setBusy(true); setPlan(undefined); setError('');
+    try {
+      if (file.size > 400000) throw new Error();
+      const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
+      if (text.includes('\0') || text.length > DIFF_VIEWER_MAX_CHARACTERS) throw new Error();
+      update(i, text, file.name);
+    } catch {
+      const next = inputs.slice();
+      next[i] = undefined;
+      reset(next);
+      setError('Choose a UTF-8 text file up to 100,000 characters.');
+    } finally { setBusy(false); }
+  }
+  function preview() {
+    if (!ready) return;
+    try {
+      setError('');
+      setPlan(planUndo(inputs[0]!.text, inputs[1]!.text, inputs[2]!.text));
+    } catch (cause) {
+      setPlan(undefined);
+      setError(cause instanceof Error ? cause.message : 'Cannot compare these versions.');
+    }
+  }
+  function save(text: string) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'undo-result.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  const diff = plan?.status === 'ready' ? compareExplicitTexts(inputs[2]!.text, plan.text) : null;
+  return <section className="diffv undo78" aria-labelledby="undo78-title">
+    <header className="diffv-heading">
+      <div><small>Build 78 · Local recovery</small>
+        <h1 id="undo78-title">Intelligent Undo</h1>
+        <p>Use three versions of the same file. Only include the AI edit you want to reverse between the first two. Your project stays untouched.</p>
+      </div>
+    </header>
+    <div className="diffv-toolbar">
+      <button type="button" disabled={busy || inputs.some(Boolean)}
+        onClick={() => reset(sample.map(text => ({text, name: 'Example'})))}>Try example</button>
+      <button type="button" disabled={busy} onClick={() => reset([])}>Clear all</button>
+    </div>
+    {fields.map((field,i) => <div key={field} className="diffv-side">
+      <div className="diffv-side-heading">
+        <label htmlFor={'undo78-' + i}>{i+1} · {field}</label>
+        <label className="diffv-file">Choose file
+          <input type="file" disabled={busy} aria-label={'Choose ' + field + ' file'} onChange={event => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            if (file) void read(i, file);
+          }}/>
+        </label>
+      </div>
+      <textarea id={'undo78-' + i} rows={3} value={inputs[i]?.text ?? ''} spellCheck={false}
+        placeholder="Paste text or choose a local file" disabled={busy}
+        maxLength={DIFF_VIEWER_MAX_CHARACTERS + 1} onChange={event => update(i,event.target.value)}/>
+      <div className="diffv-name">{inputs[i] ? inputs[i]!.name + ' · ' + inputs[i]!.text.length + ' characters' :
+        <button type="button" disabled={busy} onClick={() => update(i, '', 'Empty file')}>Use empty file</button>}</div>
+    </div>)}
+    <div className="diffv-toolbar">
+      <button type="button" className="diffv-primary" disabled={!ready || busy} onClick={preview}>Preview undo</button>
+      <span>800 lines per version</span>
+    </div>
+    {error && <div className="diffv-error" role="alert">{error}</div>}
+    {plan?.status === 'conflict' && <div className="diffv-error" role="alert">
+      Conflict near line {plan.line} of After AI. {reasons[plan.reason]} Review manually. No result generated.
+    </div>}
+    {plan?.status === 'unchanged' && <p role="status">Nothing to undo. The current version is unchanged.</p>}
+    {plan?.status === 'ready' && diff && <div className="diffv-results" aria-live="polite">
+      <strong>Proposed result</strong>
+      <p>{plan.preserved} later edit {plan.preserved === 1 ? 'group' : 'groups'} retained. Review the full text before using it.</p>
+      {diff.unchanged ? <p>Only line endings differ.</p> : <details className="diffv-export">
+        <summary>Compare with current{diff.truncated ? ' (partial preview)' : ''}</summary>
+        <textarea readOnly aria-label="Proposed diff" rows={7} value={unifiedDiffPreview(diff,'current','result')}/>
+      </details>}
+      <div className="diffv-side">
+        <textarea readOnly rows={6} aria-label="Undo result" value={plan.text}/>
+        <span>{plan.text.length} characters</span>
+      </div>
+      <button className="diffv-primary" type="button" onClick={() => save(plan.text)}>Download a copy</button>
+    </div>}
+  </section>;
+}
