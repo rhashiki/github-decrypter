@@ -60,10 +60,17 @@ try {
   expect('AG167');
 } finally { fs.writeFileSync(policyPath, policyOriginal); }
 
+// Replay the pre-ledger boundary even after Build 77 ships.
 try {
-  fs.writeFileSync(authorityPath, `${authorityOriginal}\nexport class TransactionLedger {}\n`);
+  const policy = JSON.parse(policyOriginal);
+  policy.currentBuild = 76;
+  fs.writeFileSync(policyPath, JSON.stringify(policy));
+  fs.writeFileSync(authorityPath, authorityOriginal + '\nexport class TransactionLedger {}\n');
   expect('AG168');
-} finally { fs.writeFileSync(authorityPath, authorityOriginal); }
+} finally {
+  fs.writeFileSync(authorityPath, authorityOriginal);
+  fs.writeFileSync(policyPath, policyOriginal);
+}
 
 const final = spawnSync(process.execPath, [guardian], { cwd: root, encoding: 'utf8' });
 assert.equal(final.status, 0, `Audit Guardian did not recover.\n${final.stdout}\n${final.stderr}`);

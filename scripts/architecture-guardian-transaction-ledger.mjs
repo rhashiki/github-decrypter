@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = path => readFileSync(path, 'utf8');
+const policy = JSON.parse(read('architecture.guardian.json'));
+assert.ok(policy.currentBuild >= 77);
+assert.equal(policy.phaseGates.transactionLedgerBuild, 77);
+assert.equal(policy.auditAuthority.transactionLedgerBuild, 77);
+const model = read('apps/local/src/transaction-ledger.ts');
+assert.match(model, /Pick<AuditLedger, 'status' \| 'getBySequence'>/);
+assert.match(model, /scanned < 256/);
+assert.match(model, /limit > 100/);
+assert.doesNotMatch(model, /\.append\(|\.metadata\b|\.actor\b|\.receipt\b|\bfetch\(|node:|\.transaction\(/);
+assert.doesNotMatch(read('apps/local/src/server.ts'), /\/v1\/transaction-ledger/);
+assert.match(read('apps/local/src/daemon.ts'), /new TransactionLedger\(this\.#audit\)/);
+console.log('Build 77 local read-only history boundary passed');

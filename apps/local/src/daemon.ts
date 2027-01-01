@@ -1,3 +1,4 @@
+import { TransactionLedger } from './transaction-ledger.js';
 import { createEventBus, type EventBus } from '@github-decrypter/shared';
 import type { AddressInfo } from 'node:net';
 import { createLocalAIInstaller, type LocalAIInstaller } from './ai-installer.js';
@@ -172,6 +173,7 @@ export class LocalRuntimeDaemon {
   get vault(): SecretsVault { return this.#vault; }
   get approvals(): ApprovalTransactions { return this.#approvals; }
   get audit(): AuditLedger { return this.#audit; }
+  get transactionLedger(): TransactionLedger { return new TransactionLedger(this.#audit); }
   get workspaces(): WorkspaceManager { return this.#workspaces; }
   get projectDetection(): ProjectDetector { return this.#projectDetection; }
   get projectMemory(): ProjectMemoryStore { return this.#projectMemory; }
