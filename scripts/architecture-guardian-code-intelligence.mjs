@@ -11,7 +11,7 @@ const folder=fs.readFileSync('apps/studio/src/code-explorer-folder.ts','utf8');
 const daemon=fs.readFileSync('apps/local/src/daemon.ts','utf8');
 const auth=policy.codeIntelligenceAuthority;
 if(auth?.toolId!=='tool:code-intelligence.query')issues.push('Code Intelligence canonical tool id drift');
-if(policy.currentBuild!==73||policy.phaseGates.codeIntelligenceBuild!==73)issues.push('Build 73 gate missing');
+if(policy.currentBuild<73||policy.phaseGates.codeIntelligenceBuild!==73)issues.push('Build 73 gate missing');
 for(const [key,expect] of Object.entries({
  readCapabilityOnly:true,registeredWorkspaceRequired:true,astBacked:true,sourceGrounded:true,
  semanticResolution:false,dependencyResolution:false,unverifiedCallGraph:false,mutating:false,
