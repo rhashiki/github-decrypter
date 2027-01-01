@@ -9,7 +9,7 @@ const json = relative => JSON.parse(read(relative));
 
 const manifest = json('manifest.json');
 const policy = json('architecture.guardian.json');
-assert.equal(manifest.name, 'GitHub Decrypter');
+assert.equal(manifest.name, 'Vortex Axis AI');
 assert.equal(manifest.manifest_version, 3);
 
 if (policy.currentBuild < policy.phaseGates.extensionActivationBuild) {
@@ -38,7 +38,7 @@ for (const file of ['README.md', 'CHANGELOG.md', 'runtime/decrypter-local/README
 const config = read('settings/config.js');
 for (const required of [
   "PRODUCT_ID = 'github-decrypter'",
-  "PRODUCT_NAME = 'GitHub Decrypter'",
+  "PRODUCT_NAME = 'Vortex Axis AI'",
   "VERSION = '0.0.5'",
   "STORAGE_KEY = 'gd_settings'",
   "HISTORY_KEY = 'gd_history'",

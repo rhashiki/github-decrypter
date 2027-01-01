@@ -4,7 +4,7 @@ Status: **ADOPTED by product owner**
 
 ## Purpose
 
-Vortex Ars AI, historically developed in this repository as GitHub Decrypter, is not a token-selling model selector or a code-snippet generator. Its product promise is to transform an understood product intention into a complete, testable, maintainable software Release Candidate while absorbing model/runtime complexity internally.
+Vortex Axis AI, historically developed in this repository as GitHub Decrypter, is not a token-selling model selector or a code-snippet generator. Its product promise is to transform an understood product intention into a complete, testable, maintainable software Release Candidate while absorbing model/runtime complexity internally.
 
 This amendment adopts the product, intelligence, completeness, media, knowledge and anti-complexity rules defined after the original V1 freeze without renumbering Builds 1–134.
 
@@ -12,7 +12,7 @@ This amendment adopts the product, intelligence, completeness, media, knowledge 
 
 ### 1. One Intelligence Principle
 
-The only intelligence presented to the user is **Vortex Ars AI**.
+The only intelligence presented to the user is **Vortex Axis AI**.
 
 - no third-party model/provider brand is a normal product choice;
 - no provider/model selector is part of the canonical V1 experience;

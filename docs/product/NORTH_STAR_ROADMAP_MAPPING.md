@@ -1,4 +1,4 @@
-# Vortex Ars AI — North Star Roadmap Mapping
+# Vortex Axis AI — North Star Roadmap Mapping
 
 Status: **FROZEN V1 MAPPING — AMENDED BY VIKTOR + HEIMDALL + COMPLETE PRODUCT GENERATION + LOCAL SOVEREIGNTY + SPECIALIST INTELLIGENCE + LOCAL RUNTIME PORTABILITY + EVIDENCE-DRIVEN ENGINEERING**
 
@@ -41,7 +41,7 @@ This mapping is an explicit owner-authorized amendment to the V1 planning surfac
 | Visual Element Mapping | **Build 104 — Visual Context** | Owns Preview/DOM/component/source-code correlation where technically possible. |
 | Interactive QA | **Build 57 — Validation Pipeline**, **Build 62 — Testing Agent** | Validation defines acceptance flow; Testing Agent can exercise supported application flows and compare behavior with the request. |
 | Adaptive Explanation Engine | **Build 108 — Learning Mode** | Adapts explanation depth to the user profile and learned concepts. |
-| One Intelligence / No BYOK | **Builds 33–37**, enforced by **123 / 128 / 132** | Provider/model abstractions remain internal. Canonical V1 UX exposes Vortex Ars AI only and does not require user AI-provider keys. |
+| One Intelligence / No BYOK | **Builds 33–37**, enforced by **123 / 128 / 132** | Provider/model abstractions remain internal. Canonical V1 UX exposes Vortex Axis AI only and does not require user AI-provider keys. |
 | Tokenless UX | **Build 43**, **Builds 67 / 128** | Token/context/runtime complexity is internal; finite hardware/compute limits remain honest. |
 | Project Genesis | **Build 31**, **Builds 38–40**, **Build 67** | Existing onboarding/intake/compiler foundations feed a final adaptive pre-build discovery flow and durable Product Contract. |
 | Product Contract / Acceptance / Journeys | **Build 39**, **Build 67**, **Builds 57 / 62**, **Build 133** | Requirements become testable acceptance criteria and representative user journeys; RC Gate consumes the evidence. |
@@ -242,7 +242,7 @@ When the future owning implementation surface is reached, Viktor should support 
 - Ramon/Viktor may communicate RC readiness only after the canonical RC Gate permits it.
 
 ### Global One Intelligence / Tokenless / No BYOK acceptance
-- normal V1 product surfaces present Vortex Ars AI, not a catalog of third-party AI brands;
+- normal V1 product surfaces present Vortex Axis AI, not a catalog of third-party AI brands;
 - core intelligence usage does not require user AI-provider API keys;
 - users do not purchase/allocate/manage tokens as the product interaction unit;
 - internal routing/model/runtime decisions remain replaceable implementation details;
@@ -266,7 +266,7 @@ When the future owning implementation surface is reached, Viktor should support 
 14. Spoken intent never upgrades capabilities, scope or approval state.
 15. Commercial requirements remain separate from local model inference costs.
 16. No Build may claim infinite tokens/context/resources.
-17. Vortex Ars AI is the canonical intelligence identity; core V1 intelligence must not require BYOK.
+17. Vortex Axis AI is the canonical intelligence identity; core V1 intelligence must not require BYOK.
 18. Tokenless UX hides token-management burden, not physical compute limits.
 19. Project Genesis cannot be bypassed for substantive new-product generation merely to start coding faster.
 20. Zero Placeholder and Evidence Before Completion apply unless explicit prototype behavior is requested.
@@ -324,7 +324,7 @@ Future ideas outside the adopted constitutional amendments continue to follow `d
 ## Amendment 008 — Local Agent Runtime Portability acceptance extensions
 
 ### Provider/runtime portability
-- the canonical product identity remains Vortex Ars AI regardless of the local model/runtime selected underneath;
+- the canonical product identity remains Vortex Axis AI regardless of the local model/runtime selected underneath;
 - local adapters may target Ollama-compatible, OpenAI-compatible local, vLLM-compatible and future trusted local protocols;
 - no local runtime brand is mandatory;
 - provider/model capability metadata is independent from Vortex agent/product authority;
@@ -371,7 +371,7 @@ Future ideas outside the adopted constitutional amendments continue to follow `d
 - fit estimates include context/KV/overhead rather than weights alone where measurable;
 - offline/cached fallback exists for core recommendations;
 - public catalogs never receive provider credentials;
-- normal UX remains Vortex Ars AI rather than required model selection.
+- normal UX remains Vortex Axis AI rather than required model selection.
 
 ### Memory lifecycle and handoff
 - zero-LLM Project Memory capture/search/handoff remains functional;

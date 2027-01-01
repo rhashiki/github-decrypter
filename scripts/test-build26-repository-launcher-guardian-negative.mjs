@@ -27,7 +27,7 @@ try {
 } finally { fs.writeFileSync(contentPath, contentOriginal); }
 
 try {
-  fs.writeFileSync(contentPath, contentOriginal.replace("button.textContent = 'GD';", "button.innerHTML = '<b>GD</b>';"));
+  fs.writeFileSync(contentPath, contentOriginal.replace("button.textContent = 'VA';", "button.innerHTML = '<b>VA</b>';"));
   expect('AG244');
 } finally { fs.writeFileSync(contentPath, contentOriginal); }
 

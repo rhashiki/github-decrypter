@@ -17,7 +17,7 @@ hardware facts
 → internal route recommendation
 ```
 
-A future implementation may reuse permissively licensed `whichllm` components after dependency/security review, or implement the same concepts natively. Normal UX remains Vortex Ars AI.
+A future implementation may reuse permissively licensed `whichllm` components after dependency/security review, or implement the same concepts natively. Normal UX remains Vortex Axis AI.
 
 ## Memory lifecycle
 

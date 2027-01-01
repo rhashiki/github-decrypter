@@ -64,14 +64,14 @@ export function buildEnvironmentDoctorReport(snapshot: EnvironmentDoctorSnapshot
       snapshot.state === 'running' ? 'pass' : 'fail',
       'Local Runtime',
       snapshot.state === 'running' ? 'The Local Runtime is running.' : `The Local Runtime state is ${snapshot.state}.`,
-      snapshot.state === 'running' ? null : 'Restart the GitHub Decrypter Local Runtime and run the check again.',
+      snapshot.state === 'running' ? null : 'Restart the Vortex Axis AI Local Runtime and run the check again.',
     ),
     check(
       'protocol.compatibility',
       snapshot.protocol === 'gd-protocol/1' ? 'pass' : 'fail',
       'Shared protocol',
       snapshot.protocol === 'gd-protocol/1' ? 'Studio and Local Runtime use the supported protocol family.' : 'The Local Runtime protocol is not supported by this Studio.',
-      snapshot.protocol === 'gd-protocol/1' ? null : 'Update the GitHub Decrypter components so Studio and Local Runtime use compatible versions.',
+      snapshot.protocol === 'gd-protocol/1' ? null : 'Update the Vortex Axis AI components so Studio and Local Runtime use compatible versions.',
     ),
     check(
       'database.integrity',

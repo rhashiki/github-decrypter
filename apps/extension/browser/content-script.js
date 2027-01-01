@@ -69,9 +69,9 @@
       button = document.createElement('button');
       button.id = FAB_ID;
       button.type = 'button';
-      button.textContent = 'GD';
-      button.setAttribute('aria-label', 'Open in GitHub Decrypter');
-      button.title = 'Open in GitHub Decrypter';
+      button.textContent = 'VA';
+      button.setAttribute('aria-label', 'Open in Vortex Axis AI');
+      button.title = 'Open in Vortex Axis AI';
       Object.assign(button.style, {
         position: 'fixed',
         right: '24px',
@@ -102,7 +102,7 @@
       });
     };
     button.hidden = false;
-    button.title = `Open ${repository.fullName} in GitHub Decrypter`;
+    button.title = `Open ${repository.fullName} in Vortex Axis AI`;
     button.setAttribute('aria-label', button.title);
   }
 

@@ -1,10 +1,10 @@
-# Vortex Ars AI — Canonical V1 Roadmap
+# Vortex Axis AI — Canonical V1 Roadmap
 
 Formerly: **GitHub Decrypter**
 
 Status: **FROZEN V1 SEQUENCE — Builds 1–134**
 
-This is the canonical numbered roadmap for Vortex Ars AI V1. Historical Build names are retained where they document repository history. Build numbers are integers and are not renumbered by North Star amendments. New product authorities are attached to existing owning Builds through explicit acceptance extensions.
+This is the canonical numbered roadmap for Vortex Axis AI V1. Historical Build names are retained where they document repository history. Build numbers are integers and are not renumbered by North Star amendments. New product authorities are attached to existing owning Builds through explicit acceptance extensions.
 
 Constitutional Amendment 005 adopts the **Complete Product Generation Doctrine**: One Intelligence, No BYOK, Tokenless UX, Project Genesis, Zero Placeholder, Evidence Before Completion, RC by Default, Complexity Budget, Vortex Knowledge Compiler, Vortex Browser Runtime, Visual Reference, Vortex Media Engine, Security Coverage and Vortex Model Specialization.
 
@@ -16,7 +16,7 @@ Constitutional Amendment 005 adopts the **Complete Product Generation Doctrine**
 2. **Product Constitution** — ✅
 3. **Full Legacy Inventory** — ✅
 4. **Lovable Decoupling** — ✅
-5. **GitHub Decrypter Rebrand** — ✅ — historical product identity milestone; current product identity is Vortex Ars AI.
+5. **GitHub Decrypter Rebrand** — ✅ — historical product identity milestone; current product identity is Vortex Axis AI.
 6. **Monorepo Foundation** — ✅
 7. **Shared Protocol** — ✅
 8. **Central Event Bus** — ✅
@@ -56,7 +56,7 @@ Constitutional Amendment 005 adopts the **Complete Product Generation Doctrine**
 
 ## Vortex intelligence and model foundation
 
-33. **AI Provider API** — ✅ — historical internal abstraction. Amendment 005: this is **not** authority for a user-facing provider catalog. The canonical V1 intelligence surface is Vortex Ars AI only.
+33. **AI Provider API** — ✅ — historical internal abstraction. Amendment 005: this is **not** authority for a user-facing provider catalog. The canonical V1 intelligence surface is Vortex Axis AI only.
 34. **Local AI Runtime** — ✅ — first-class foundation for Vortex local inference. Amendment 008 preserves this as the canonical execution boundary for future replaceable local adapters; runtime/model identity never becomes Vortex authority.
 35. **Local AI Installer** — ✅ — installs/manages supported Vortex runtime capabilities without requiring BYOK. Amendment 008: installer evolution may manage multiple supported local runtime families without making any runtime brand mandatory. Amendment 009: installation/model advice uses safe hardware fit and evidence rather than model size alone.
 36. **Model Manager** — ✅ — internal Vortex model/runtime lifecycle; no canonical user workflow requires choosing third-party model brands. Amendment 008: future capability metadata/discovery remains provider-independent and may use conservative defaults for unknown local models. Amendment 009: model metadata may include context/output limits, modalities, tools/structured output, quantization and evidence provenance/confidence.
@@ -308,7 +308,7 @@ MCP/plugins never become alternate hidden intelligence authorities and remain su
    - required external/user-only dependencies are satisfied or the candidate remains explicitly blocked;
    - a blocked RC returns to Ramon for correction/retest rather than being communicated as done.
 
-134. **Vortex Ars AI V1.0** — release of the canonical V1 product after Build 133 RC evidence and explicit release authorization. Completion of the roadmap alone does not authorize production publication.
+134. **Vortex Axis AI V1.0** — release of the canonical V1 product after Build 133 RC evidence and explicit release authorization. Completion of the roadmap alone does not authorize production publication.
 
 ## Complete Product Generation ownership summary
 
@@ -350,7 +350,7 @@ MCP/plugins never become alternate hidden intelligence authorities and remain su
 
 ## Viktor constitutional invariant
 
-Viktor is the official real-time voice/presence interface of Vortex Ars AI, **not an agent and never part of the canonical specialist-agent registry**. Heimdall is the tenth canonical specialist under Constitutional Amendment 004. Viktor may receive natural spoken requests, communicate coordinated agent progress and speak validated outcomes, but voice/conversation does not grant capabilities, bypass Scope Lock, bypass approvals, execute tools outside canonical runtime authorities or authorize production mutation.
+Viktor is the official real-time voice/presence interface of Vortex Axis AI, **not an agent and never part of the canonical specialist-agent registry**. Heimdall is the tenth canonical specialist under Constitutional Amendment 004. Viktor may receive natural spoken requests, communicate coordinated agent progress and speak validated outcomes, but voice/conversation does not grant capabilities, bypass Scope Lock, bypass approvals, execute tools outside canonical runtime authorities or authorize production mutation.
 
 Viktor voice is explicitly user-activated. Every new application session begins with Viktor `OFF`. Only an explicit user action may begin microphone/realtime voice transport. Switching `OFF` must immediately stop capture/transport and preserve canonical conversation history. No hidden wake-word/background listener or automatic listening after restart is authorized.
 
@@ -358,7 +358,7 @@ The target voice is original, realistic and human-sounding with natural prosody,
 
 ## Global Complete Product invariants
 
-1. Vortex Ars AI is the only intelligence identity presented as the product.
+1. Vortex Axis AI is the only intelligence identity presented as the product.
 2. Core Vortex intelligence does not require BYOK.
 3. Users do not manage tokens as a product currency or operational control.
 4. Product Genesis resolves foreseeable product decisions before substantial implementation.

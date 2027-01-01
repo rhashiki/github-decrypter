@@ -1,6 +1,6 @@
-# GitHub Decrypter
+# Vortex Axis AI
 
-GitHub Decrypter is a local-first, Git-native and GitHub-native AI Development Studio.
+Vortex Axis AI is a local-first, Git-native and GitHub-native AI Development Studio.
 
 Target workflow:
 
@@ -83,7 +83,7 @@ Build 21 adds the canonical Git Runtime. The environment-neutral `@github-decryp
 
 Build 22 adds explicit Human-vs-AI change attribution boundaries without persisting source content. Build 23 adds GitHub App JWT, installation-token and webhook-verification foundations with private material confined to the local Secrets Vault and installation tokens kept ephemeral. Build 24 adds a read-only, installation-scoped GitHub Provider for repository and branch discovery without generic request or collaboration mutation authority.
 
-Build 25 activates the Manifest V3 GitHub Chrome Extension as a lightweight GitHub-only bridge. Build 26 adds repository detection and the extension-owned `Open in GitHub Decrypter` launcher flow while deliberately stopping short of direct Studio launch/runtime authority. Build 27 rebuilds the Studio foundation on React 19 + TypeScript + Vite 8. Build 28 makes that Studio an installable PWA with a bounded same-origin offline app shell. Build 29 activates `@github-decrypter/ui` as the canonical reusable design-system authority with semantic tokens, `--gd-*` CSS variables and reusable accessible React primitives; IDE/workspace layout remains reserved for Build 30.
+Build 25 activates the Manifest V3 GitHub Chrome Extension as a lightweight GitHub-only bridge. Build 26 adds repository detection and the extension-owned `Open in Vortex Axis AI` launcher flow while deliberately stopping short of direct Studio launch/runtime authority. Build 27 rebuilds the Studio foundation on React 19 + TypeScript + Vite 8. Build 28 makes that Studio an installable PWA with a bounded same-origin offline app shell. Build 29 activates `@github-decrypter/ui` as the canonical reusable design-system authority with semantic tokens, `--gd-*` CSS variables and reusable accessible React primitives; IDE/workspace layout remains reserved for Build 30.
 
 Build 14 deliberately performs no automatic outbound connectivity probe. `unknown` fails closed for network-required work, but network availability is not required for the daemon to be healthy and ready for local execution. `NETWORK` capability authorizes network use; it does not bypass Build 14 connectivity state.
 
@@ -123,7 +123,7 @@ The V1 roadmap remains Builds **1–134**. North Star additions are mapped into 
 - MCP/plugins pass through capability, scope and approval boundaries.
 - The user remains the final authority outside already granted scope.
 - Local-first does not mean free, infinite compute, infinite tokens or infinite context.
-- GitHub Decrypter is a paid commercial product with monthly, semiannual, annual and lifetime options plus a 24-hour free trial as the current commercial direction.
+- Vortex Axis AI is a paid commercial product with monthly, semiannual, annual and lifetime options plus a 24-hour free trial as the current commercial direction.
 - No Release, OTA, Chrome Store publication, production deploy or DNS mutation happens merely because a Build is complete.
 
 ## Architecture
@@ -205,7 +205,7 @@ Compatible third-party implementations may be adopted/adapted with required prov
 
 ## Historical lineage
 
-GitHub Decrypter originated from a snapshot of its predecessor project but has independent roadmap and release authority. Exact lineage is recorded in `GITHUB_DECRYPTER_ORIGIN.md`.
+Vortex Axis AI originated from a snapshot of its predecessor project but has independent roadmap and release authority. Exact lineage is recorded in `GITHUB_DECRYPTER_ORIGIN.md`.
 
 ## Repository
 

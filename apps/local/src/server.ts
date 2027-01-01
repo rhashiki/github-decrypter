@@ -526,7 +526,7 @@ async function handleHandshake(request: IncomingMessage, response: ServerRespons
   if (selectedVersion === null) {
     writeJson(response, 426, envelope({
       kind: 'handshake.reject', meta,
-      payload: { error: protocolError('UNSUPPORTED_PROTOCOL', 'No mutually supported GitHub Decrypter protocol version.', { retryable: false, details: { supportedVersions: [...SUPPORTED_PROTOCOL_VERSIONS] } }) },
+      payload: { error: protocolError('UNSUPPORTED_PROTOCOL', 'No mutually supported Vortex Axis AI protocol version.', { retryable: false, details: { supportedVersions: [...SUPPORTED_PROTOCOL_VERSIONS] } }) },
     }));
     return;
   }

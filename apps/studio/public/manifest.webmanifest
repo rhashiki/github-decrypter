@@ -1,6 +1,6 @@
 {
-  "name": "Vortex Ars Studio",
-  "short_name": "Vortex Ars",
+  "name": "Vortex Axis AI Studio",
+  "short_name": "Vortex Axis",
   "description": "Local-first AI development Studio for GitHub repositories.",
   "id": "./",
   "start_url": "./",

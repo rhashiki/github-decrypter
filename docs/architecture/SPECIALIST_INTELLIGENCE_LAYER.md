@@ -2,7 +2,7 @@
 
 Status: **Architecture doctrine — Amendment 007**
 
-The Specialist Intelligence Layer lets Vortex Ars AI scale expertise without scaling the number of autonomous authority principals.
+The Specialist Intelligence Layer lets Vortex Axis AI scale expertise without scaling the number of autonomous authority principals.
 
 ## Core model
 

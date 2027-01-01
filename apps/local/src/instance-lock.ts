@@ -98,13 +98,13 @@ export function acquireLocalRuntimeInstanceLock(
       const existing = readExistingRecord(path);
       if (existing && pidIsAlive(existing.pid)) {
         throw conflict(
-          `GitHub Decrypter Local Runtime is already running with PID ${existing.pid}.`,
+          `Vortex Axis AI Local Runtime is already running with PID ${existing.pid}.`,
           'EADDRINUSE',
         );
       }
 
       if (!existing && !invalidLockIsOldEnoughToRecover(path)) {
-        throw conflict('GitHub Decrypter Local Runtime lock is currently being acquired.', 'EAGAIN');
+        throw conflict('Vortex Axis AI Local Runtime lock is currently being acquired.', 'EAGAIN');
       }
 
       removeStaleLock(path);

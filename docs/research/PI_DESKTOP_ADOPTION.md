@@ -1,4 +1,4 @@
-# PI-Desktop — Vortex Ars Adoption Record
+# PI-Desktop — Vortex Axis AI Adoption Record
 
 Status: **Accepted as an architectural/reference source**
 

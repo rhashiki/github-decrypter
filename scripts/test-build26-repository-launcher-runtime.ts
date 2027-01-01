@@ -84,8 +84,8 @@ assert.equal(JSON.stringify(repoPage.sent).includes('must-not-cross'), false);
 assert.equal(JSON.stringify(repoPage.sent).includes('hidden'), false);
 const fab = repoPage.elements.get('gd-repository-launcher-fab');
 assert.ok(fab);
-assert.equal(fab.textContent, 'GD');
-assert.match(fab.attributes['aria-label'] ?? '', /Open .*GitHub Decrypter/);
+assert.equal(fab.textContent, 'VA');
+assert.match(fab.attributes['aria-label'] ?? '', /Open .*Vortex Axis AI/);
 fab.onclick?.();
 assert.equal(repoPage.sent.at(-1)?.type, 'gd.extension.open-repository');
 

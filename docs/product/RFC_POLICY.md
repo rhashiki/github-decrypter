@@ -1,4 +1,4 @@
-# GitHub Decrypter — RFC and Scope Change Policy
+# Vortex Axis AI — RFC and Scope Change Policy
 
 ## Purpose
 Prevent V1 from expanding indefinitely during implementation.

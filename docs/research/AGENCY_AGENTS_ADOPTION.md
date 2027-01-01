@@ -1,4 +1,4 @@
-# Agency Agents — Vortex Ars Adoption Record
+# Agency Agents — Vortex Axis AI Adoption Record
 
 Status: **Accepted as an external specialist-methodology source**
 

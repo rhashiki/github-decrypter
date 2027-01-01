@@ -45,8 +45,8 @@ for (const marker of [
 
 for (const marker of [
   'octolytics-dimension-repository_nwo', 'function detectRepository()', "nwo[0] !== segments[0]", "nwo[1] !== segments[1]",
-  "FAB_ID = 'gd-repository-launcher-fab'", "document.createElement('button')", "button.textContent = 'GD'",
-  'Open in GitHub Decrypter', 'document.documentElement.appendChild(button)', 'OPEN_REPOSITORY_TYPE',
+  "FAB_ID = 'gd-repository-launcher-fab'", "document.createElement('button')", "button.textContent = 'VA'",
+  'Open in Vortex Axis AI', 'document.documentElement.appendChild(button)', 'OPEN_REPOSITORY_TYPE',
 ]) assert.ok(content.includes(marker), `missing content launcher marker: ${marker}`);
 assert.doesNotMatch(content, /location\.(?:search|hash)\b/);
 assert.doesNotMatch(content, /\.innerHTML\s*=|insertAdjacentHTML|document\.write\s*\(/);

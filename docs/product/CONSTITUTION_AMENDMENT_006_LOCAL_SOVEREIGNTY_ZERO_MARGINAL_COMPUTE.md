@@ -4,7 +4,7 @@ Status: **ADOPTED by product owner**
 
 ## Purpose
 
-Vortex Ars AI is a commercial software product, not a metered inference resale service.
+Vortex Axis AI is a commercial software product, not a metered inference resale service.
 
 The canonical economic and architectural model is that the user's own machine performs the compute required for Vortex intelligence, agents, code analysis, builds, validation and supported media generation whenever those capabilities can be executed locally.
 
@@ -99,7 +99,7 @@ Temporary unavailability of licensing/account infrastructure must not be designe
 
 Optional BYOK does not repeal the One Intelligence Principle.
 
-The user works with **Vortex Ars AI** and its specialist roles. External models are implementation resources or optional accelerators, not replacement product identities and not independent authorities.
+The user works with **Vortex Axis AI** and its specialist roles. External models are implementation resources or optional accelerators, not replacement product identities and not independent authorities.
 
 ### 8. No token-selling UX
 
