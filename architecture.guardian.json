@@ -1,6 +1,6 @@
 {
   "schema": "gd-architecture-guardian/1",
-  "currentBuild": 76,
+  "currentBuild": 77,
   "product": "Vortex Axis AI",
   "namespace": "gd-",
   "authorities": [
@@ -203,7 +203,8 @@
       "sourcePatternExceptions": {
         "\\bfetch\\s*\\(": [
           "apps/studio/src/environment-doctor-client.ts",
-          "apps/studio/src/jobs-center-client.ts"
+          "apps/studio/src/jobs-center-client.ts",
+          "apps/studio/src/ledger-client.ts"
         ]
       }
     },
@@ -1987,7 +1988,8 @@
     "codeIntelligenceBuild": 73,
     "diffViewerBuild": 74,
     "terminalBuild": 75,
-    "gitPanelBuild": 76
+    "gitPanelBuild": 76,
+    "transactionLedgerBuild": 77
   },
   "legacyMigrationRoots": [
     "core",

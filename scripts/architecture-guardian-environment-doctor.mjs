@@ -107,6 +107,7 @@ if (!rule || policy.currentBuild < 32 || rule.minimumBuild !== 32 || policy.phas
   const exception = policy.appRules?.['@github-decrypter/studio']?.sourcePatternExceptions?.['\\bfetch\\s*\\('];
   const allowedStudioFetchClients = ['apps/studio/src/environment-doctor-client.ts'];
   if (policy.currentBuild >= 47) allowedStudioFetchClients.push('apps/studio/src/jobs-center-client.ts');
+  if (policy.currentBuild >= 77) allowedStudioFetchClients.push('apps/studio/src/ledger-client.ts');
   if (JSON.stringify(exception) !== JSON.stringify(allowedStudioFetchClients)) {
     violations.push({ code: 'AG306', message: 'Studio fetch exception is broader than the Build-authorized loopback clients.' });
   }

@@ -14,9 +14,10 @@ import {
   WorkbenchTabBar,
   WorkbenchTopBar,
 } from '@github-decrypter/ui';
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { EnvironmentDoctor, type EnvironmentDoctorOutcome } from './EnvironmentDoctor.js';
 import { JobsCenter } from './JobsCenter.js';
+const TransactionHistory = lazy(() => import('./TransactionHistory.js').then(m => ({ default: m.TransactionHistory })));
 const CodeExplorer = lazy(() => import('./CodeExplorer.js').then((module) => ({ default: module.CodeExplorer })));
 const DiffViewer = lazy(() => import('./DiffViewer.js').then((module) => ({ default: module.DiffViewer })));
 
@@ -43,7 +44,7 @@ const FUTURE_MODES = Object.freeze([
   { label: 'Workflow', detail: 'Planned' },
 ]);
 
-type WorkspaceSurface = 'overview' | 'jobs' | 'code' | 'diff';
+type WorkspaceSurface = 'overview' | 'jobs' | 'code' | 'diff' | 'history';
 
 function runtimeStatusLabel(outcome: EnvironmentDoctorOutcome): string {
   if (outcome === 'ready') return 'Diagnostic ready';
@@ -63,6 +64,17 @@ export function StudioApp() {
   );
   const [panelCollapsed, setPanelCollapsed] = useState(false);
 
+  useEffect(() => {
+    const narrow = window.matchMedia?.('(max-width: 760px)');
+    if (!narrow) return;
+    const collapseOverlay = () => {
+      if (narrow.matches) setSidebarCollapsed(true);
+    };
+    collapseOverlay();
+    narrow.addEventListener('change', collapseOverlay);
+    return () => narrow.removeEventListener('change', collapseOverlay);
+  }, [workspaceSurface]);
+
   const workspaceLabel = launch.kind === 'repository'
     ? launch.repository.fullName
     : launch.kind === 'invalid'
@@ -80,7 +92,7 @@ export function StudioApp() {
           ? 'Code Explorer · scratchpad'
           : workspaceSurface === 'diff'
             ? 'Diff Viewer · local comparison'
-            : 'Overview';
+            : workspaceSurface === 'history' ? 'Transaction Ledger' : 'Overview';
 
   function retakeOnboarding(): void {
     setProfile(null);
@@ -187,6 +199,14 @@ export function StudioApp() {
           title={workspaceReady ? 'Diff Viewer · local text comparison' : 'Complete onboarding to use Diff Viewer'}
           onClick={() => setWorkspaceSurface('diff')}>
           <span aria-hidden="true">±</span><span className="studio-visually-hidden">Diff Viewer</span>
+        </button>
+        <button className={workspaceSurface === 'history' ? 'studio-activity-item is-active' : 'studio-activity-item'}
+          type="button" disabled={!workspaceReady} aria-current={workspaceSurface === 'history' ? 'page' : undefined}
+          title="Transaction Ledger" onClick={() => {
+            if (window.matchMedia?.('(max-width: 760px)').matches) setSidebarCollapsed(true);
+            setWorkspaceSurface('history');
+          }}>
+          <span aria-hidden="true">◷</span><span className="studio-visually-hidden">Transaction Ledger</span>
         </button>
         <button className="studio-activity-item" type="button" disabled title="Live Preview · Build 68">
           <span aria-hidden="true">◫</span>
@@ -307,6 +327,8 @@ export function StudioApp() {
               onOutcome={setEnvironmentDoctorOutcome}
               onContinue={() => setEnvironmentDoctorComplete(true)}
             />
+          ) : workspaceSurface === 'history' ? (
+            <Suspense fallback={<div role="status">Loading history…</div>}><TransactionHistory /></Suspense>
           ) : workspaceSurface === 'jobs' ? (
             <JobsCenter />
           ) : workspaceSurface === 'code' ? (
