@@ -227,7 +227,7 @@ export function createTerminalToolRegistrations(
     descriptor,
     handler: async (context: ToolExecutionContext, raw: ToolValue): Promise<ToolValue> => {
       if (context.schema !== TOOL_RUNTIME_SCHEMA || context.tool.id !== descriptor.id
-        || !['READ','WRITE','EXECUTE','NETWORK','DATABASE_WRITE','GIT_WRITE','DESTRUCTIVE','SECRETS']
+        || !descriptor.requiredCapabilities
           .every((capability) => context.verifiedCapabilities.includes(capability))
         || !context.mutationAuthorized || context.mutationAccess !== 'execute'
         || context.scopeLock !== true || !context.scopeCandidateId) {
