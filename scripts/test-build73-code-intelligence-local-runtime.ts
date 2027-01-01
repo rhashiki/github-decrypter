@@ -48,24 +48,24 @@ try {
   const sem = await registration.handler(ctx, { paths:['src/app.ts'], query:{kind:'semantic-definitions',path:'src/app.ts',line:2,column:2} });
   assert.equal((sem as Record<string,unknown>).resolution,'resolved');
   assert.equal((sem as Record<string,unknown>).syntacticOnly,false);
-  await assert.rejects(()=>registration.handler(ctx, {
+  await assert.rejects(async ()=>registration.handler(ctx, {
     paths:['src/app.ts'],query:{kind:'semantic-definitions',path:'../other.ts',line:1,column:1},
   }));
-  await assert.rejects(()=>registration.handler({...ctx,verifiedCapabilities:[]} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,mutationAuthorized:true} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,sourceScopeLockId:'another'} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,sourceScopeLockDigest:'0'.repeat(64)} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,workspaceId:'gd_ws_22222222-2222-2222-2222-222222222222'} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,sourceOrchestrationDigest:'0'.repeat(64)} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,sourceOrchestrationId:'different'} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler({...ctx,scopeLock:false} as ToolExecutionContext,input));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['../outside.ts'],query:{kind:'definitions',term:'hi'}}));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['.git/config.ts'],query:{kind:'definitions',term:'hi'}}));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['.GIT/config.ts'],query:{kind:'definitions',term:'hi'}}));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['src/Node_Modules/x.ts'],query:{kind:'definitions',term:'hi'}}));
+  await assert.rejects(async ()=>registration.handler({...ctx,verifiedCapabilities:[]} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,mutationAuthorized:true} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,sourceScopeLockId:'another'} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,sourceScopeLockDigest:'0'.repeat(64)} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,workspaceId:'gd_ws_22222222-2222-2222-2222-222222222222'} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,sourceOrchestrationDigest:'0'.repeat(64)} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,sourceOrchestrationId:'different'} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler({...ctx,scopeLock:false} as ToolExecutionContext,input));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['../outside.ts'],query:{kind:'definitions',term:'hi'}}));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['.git/config.ts'],query:{kind:'definitions',term:'hi'}}));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['.GIT/config.ts'],query:{kind:'definitions',term:'hi'}}));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['src/Node_Modules/x.ts'],query:{kind:'definitions',term:'hi'}}));
   symlinkSync(join(outside,'hidden.ts'),join(root,'src','linked.ts'));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['src/linked.ts'],query:{kind:'definitions',term:'forbidden'}}));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['src/linked.ts'],query:{kind:'definitions',term:'forbidden'}}));
   linkSync(join(root,'src','app.ts'),join(root,'src','hard.ts'));
-  await assert.rejects(()=>registration.handler(ctx,{paths:['src/hard.ts'],query:{kind:'definitions',term:'hello'}}));
+  await assert.rejects(async ()=>registration.handler(ctx,{paths:['src/hard.ts'],query:{kind:'definitions',term:'hello'}}));
   console.log(JSON.stringify({ok:true,build:73,workspaceReadOnly:true,symlinkDenied:true,hardlinkDenied:true,missingCapabilityDenied:true}));
 } finally {rmSync(root,{force:true,recursive:true});rmSync(outside,{force:true,recursive:true});}

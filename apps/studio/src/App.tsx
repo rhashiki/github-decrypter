@@ -27,6 +27,8 @@ import {
 } from './onboarding-profile.js';
 import { parseStudioLaunchContext, STUDIO_BUILD, STUDIO_VERSION } from './studio-context.js';
 
+const CODE_EXPLORER = Object.freeze({ label: 'Code Explorer', build: 73 });
+
 const RESERVED_SURFACES = Object.freeze([
   { label: 'Developer Console', build: 71 },
   { label: 'Problems & Diagnostics', build: 72 },
@@ -168,10 +170,11 @@ export function StudioApp() {
         <button className={workspaceReady && workspaceSurface === 'code' ? 'studio-activity-item is-active' : 'studio-activity-item'}
           type="button" disabled={!workspaceReady}
           aria-current={workspaceReady && workspaceSurface === 'code' ? 'page' : undefined}
+          data-owner-build={CODE_EXPLORER.build}
           title={workspaceReady ? 'Code Explorer · local scratchpad' : 'Complete onboarding to use Code Explorer'}
           onClick={() => setWorkspaceSurface('code')}>
           <span aria-hidden="true">&lt;/&gt;</span>
-          <span className="studio-visually-hidden">Code Explorer</span>
+          <span className="studio-visually-hidden">{CODE_EXPLORER.label}</span>
         </button>
         <button className="studio-activity-item" type="button" disabled title="Live Preview · Build 68">
           <span aria-hidden="true">◫</span>
