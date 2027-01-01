@@ -11,6 +11,8 @@ feeds have independent sequence numbers. They do not imply a causal link.
   256 records per page and accepts 1–100 results (default 25).
 - File changes show observations made by ChangeTracker, with human, AI,
   mixed or unknown attribution. Clean and changed describe the recorded state.
+  TX references link events in the same stored AI session across restarts.
+  Cancelled sessions retain unknown attribution. No link is inferred from timestamps.
   File references are scoped to a workspace and reset on runtime restart.
   The view never scans the filesystem, captures edits or returns paths,
   workspace IDs, digests or file contents.

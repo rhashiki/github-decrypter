@@ -35,14 +35,15 @@ function HistoryList({feed}: {feed: Feed}) {
   }, [feed, cursors]);
   return <>
     <p>{feed === 'approvals' ? 'Past decisions do not grant access.' :
-      'File references reset when the runtime restarts. Names and contents stay private.'}</p>
+      'Matching TX references identify the same AI session. File references reset on restart.'}</p>
     <div aria-live="polite">
       {failed ? <p role="alert">History unavailable. Check the local runtime and open Studio on port 5173 or 4173.</p>
         : !page ? <p>Loading history…</p> : !page.entries.length ?
           <p>{page.nextBefore ? 'No matching events on this page. Check older records.' : 'No events to show.'}</p>
         : <ol>{page.entries.map(item => <li key={item.sequence}>
             <strong>{item.label === 'ai' ? 'AI' : item.label}</strong>
-            <span>{item.detail}<code>{item.reference}</code></span>
+            <span>{item.detail}<code>{item.reference}</code>
+              {item.transaction && <code>{item.transaction}</code>}</span>
             <time dateTime={item.occurredAt}>{new Date(item.occurredAt).toLocaleString()}</time>
           </li>)}</ol>}
     </div>

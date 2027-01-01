@@ -5,6 +5,7 @@ export interface HistoryItem {
   label: string;
   reference: string;
   detail: string;
+  transaction?: string;
 }
 export interface HistoryPage { entries: HistoryItem[]; nextBefore: number | null }
 
@@ -28,14 +29,21 @@ export function decodePage(input: unknown, feed: Feed, before = Number.MAX_SAFE_
     || entries.length > 25) invalid();
   let previous = before;
   const items = entries.map(raw => {
-    const { sequence, occurredAt, transactionId, action, outcome, fileRef, origin, dirty } = object(raw);
+    const { sequence, occurredAt, transactionId, action, outcome, fileRef, origin, dirty, transaction } = object(raw);
     if (!positive(sequence) || sequence >= previous || typeof occurredAt !== 'string'
       || occurredAt.length > 32 || !Number.isFinite(Date.parse(occurredAt))) invalid();
     previous = sequence;
     if (feed === 'changes') {
       if (typeof fileRef !== 'string' || !/^[a-f0-9]{16}$/.test(fileRef) || typeof dirty !== 'boolean'
         || typeof origin !== 'string' || !['human','ai','mixed','unknown'].includes(origin)) invalid();
-      return { sequence, occurredAt, label: origin, reference: 'File ' + fileRef.slice(0, 10),
+      let session: string | undefined;
+      if (transaction !== null) {
+        const { ref, state } = object(transaction);
+        if (typeof ref !== 'string' || !/^[a-f0-9]{16}$/.test(ref) || typeof state !== 'string'
+          || !['active','completed','cancelled','invalidated'].includes(state)) invalid();
+        session = 'TX ' + ref + ' · ' + state;
+      }
+      return { sequence, occurredAt, label: origin, reference: 'File ' + fileRef, transaction: session,
         detail: dirty ? 'Changed' : 'Clean' };
     }
     if (typeof transactionId !== 'string' || !/^gd_approval_[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(transactionId)

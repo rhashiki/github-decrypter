@@ -377,17 +377,26 @@ export class ChangeTracker {
     this.#assertReady();
     if (!Number.isSafeInteger(before) || before < 1) throw new RangeError('Invalid history cursor.');
     const rows = this.#database.read(db => db.prepare(`
-      SELECT seq, workspace_id, path, origin, dirty, observed_at
-      FROM gd_change_path_events WHERE seq < ? ORDER BY seq DESC LIMIT 26
-    `).all(before) as unknown as Pick<PathEventRow, 'seq'|'workspace_id'|'path'|'origin'|'dirty'|'observed_at'>[]);
+      SELECT e.seq, e.workspace_id, e.path, e.origin, e.dirty, e.observed_at,
+             s.id AS session_id, s.state AS session_state
+      FROM gd_change_path_events e LEFT JOIN gd_change_sessions s
+        ON s.id = e.session_id AND s.workspace_id = e.workspace_id AND s.job_id = e.job_id
+      WHERE e.seq < ? ORDER BY e.seq DESC LIMIT 26
+    `).all(before) as unknown as Array<Pick<PathEventRow,
+      'seq'|'workspace_id'|'path'|'origin'|'dirty'|'observed_at'|'session_id'> & { session_state: unknown }>);
     const entries = rows.slice(0, 25).map(row => {
       const workspace = text(row.workspace_id, 'workspace');
       const path = text(row.path, 'file');
       const fileRef = createHash('sha256').update(JSON.stringify([this.#historySalt, workspace, path]))
         .digest('hex').slice(0, 16);
       const occurredAt = new Date(text(row.observed_at, 'timestamp')).toISOString();
+      // Link only events explicitly attached to the same persisted change session.
+      const transaction = row.session_id === null ? null : Object.freeze({
+        ref: createHash('sha256').update(text(row.session_id, 'session')).digest('hex').slice(0, 16),
+        state: asSessionState(row.session_state),
+      });
       return Object.freeze({
-        sequence: integer(row.seq, 'sequence'), occurredAt, fileRef,
+        sequence: integer(row.seq, 'sequence'), occurredAt, fileRef, transaction,
         origin: asOrigin(row.origin), dirty: integer(row.dirty, 'dirty') === 1,
       });
     });

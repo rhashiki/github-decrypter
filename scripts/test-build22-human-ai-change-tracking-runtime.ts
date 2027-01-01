@@ -138,10 +138,18 @@ try {
   const pureAiSession = await tracker.beginAiChange(workspace.id, { jobId: pureAiJob.id, token: 'allow' });
   writeFileSync(join(repoRoot, 'ai-only.txt'), `${aiMarker}\n`);
   tick();
+  writeFileSync(join(repoRoot, 'also-ai.txt'), aiMarker);
   const pureAi = await tracker.completeAiChange(pureAiSession.id, { jobId: pureAiJob.id, token: 'allow' });
   assert.equal(pureAi.snapshot.paths.find((path) => path.path === 'ai-only.txt')?.origin, 'ai');
-  assert.equal(pureAi.snapshot.counts.ai, 1);
+  assert.equal(pureAi.snapshot.counts.ai, 2);
   const history = tracker.readHistory();
+  const aiRows = history.entries.filter(row => row.origin === 'ai');
+  assert.equal(aiRows.length, 2);
+  const ref = aiRows[0]!.transaction?.ref;
+  assert.ok(ref && ref === aiRows[1]!.transaction?.ref);
+  assert.notEqual(aiRows[0]!.fileRef, aiRows[1]!.fileRef);
+  assert.equal(aiRows[0]!.transaction?.state, 'completed');
+  assert.ok(!JSON.stringify(history).includes(pureAiSession.id));
   for (const origin of ['human','ai','mixed']) assert.ok(history.entries.some(row => row.origin === origin));
   assert.ok(!JSON.stringify(history).includes('ai-only.txt'));
   assert.ok(!JSON.stringify(history).includes(workspace.id));
@@ -206,6 +214,9 @@ try {
     now,
   });
   await restartedTracker.initialize();
+  const afterRestart = restartedTracker.readHistory().entries;
+  assert.equal(afterRestart.filter(row => row.transaction?.ref === ref).length, 2);
+  assert.ok(afterRestart.some(row => row.transaction?.state === 'cancelled' && row.origin === 'unknown'));
   assert.equal(restartedTracker.getSession(staleSession.id)?.state, 'invalidated');
   assert.match(restartedTracker.getSession(staleSession.id)?.invalidationReason ?? '', /process restarted/i);
 
