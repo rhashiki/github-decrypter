@@ -26,6 +26,7 @@ import { createProductContractStore, type ProductContractStore } from './product
 import { createPreviewBrowserRuntime, type PreviewBrowserRuntime } from './preview-browser-runtime.js';
 import { createCodeIntelligenceToolRegistrations } from './code-intelligence-runtime.js';
 import { createTerminalToolRegistrations } from './terminal-runtime.js';
+import { createGitPanelToolRegistrations } from './git-panel-runtime.js';
 import type { ScopeLockRecord } from '@github-decrypter/scope/lock';
 import type { ToolRegistration } from '@github-decrypter/tools';
 import { createCrashPowerRecovery, type CrashPowerRecovery } from './recovery-engine.js';
@@ -183,6 +184,7 @@ export class LocalRuntimeDaemon {
       ...this.#previewBrowser.createToolRegistrations(scopeLock),
       ...createCodeIntelligenceToolRegistrations({ workspaces: this.#workspaces }, scopeLock),
       ...createTerminalToolRegistrations({ workspaces: this.#workspaces }, scopeLock),
+      ...createGitPanelToolRegistrations({ git: this.#git }, scopeLock),
     ]);
   }
   get git(): GitRuntime { return this.#git; }

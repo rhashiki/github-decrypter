@@ -1,6 +1,6 @@
 {
   "schema": "gd-architecture-guardian/1",
-  "currentBuild": 75,
+  "currentBuild": 76,
   "product": "GitHub Decrypter",
   "namespace": "gd-",
   "authorities": [
@@ -1986,7 +1986,8 @@
     "problemsDiagnosticsBuild": 72,
     "codeIntelligenceBuild": 73,
     "diffViewerBuild": 74,
-    "terminalBuild": 75
+    "terminalBuild": 75,
+    "gitPanelBuild": 76
   },
   "legacyMigrationRoots": [
     "core",
@@ -3443,6 +3444,35 @@
     "maxTimeoutMs": 120000,
     "capabilityGrantAuthority": false,
     "approvalAuthority": false,
+    "validationAuthority": false,
+    "releaseAuthority": false
+  },
+  "gitPanelAuthority": {
+    "minimumBuild": 76,
+    "schema": "gd-git-panel-query/1",
+    "runtimeSource": "apps/local/src/git-panel-runtime.ts",
+    "gitRuntimeSource": "apps/local/src/git-runtime.ts",
+    "toolId": "tool:git-panel.query",
+    "toolRuntimeRequired": true,
+    "scopeLockRequired": true,
+    "readCapabilityOnly": true,
+    "registeredWorkspaceRequired": true,
+    "reuseCanonicalGitRuntime": true,
+    "secondGitRuntimeAllowed": false,
+    "operations": [
+      "status",
+      "diff",
+      "log",
+      "branches"
+    ],
+    "maxDiffPaths": 32,
+    "maxPathCharacters": 2048,
+    "maxLogEntries": 100,
+    "mutationAuthority": false,
+    "networkAuthority": false,
+    "gitWriteAuthority": false,
+    "directStudioTransport": false,
+    "capabilityGrantAuthority": false,
     "validationAuthority": false,
     "releaseAuthority": false
   }
