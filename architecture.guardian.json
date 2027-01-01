@@ -203,7 +203,8 @@
       "sourcePatternExceptions": {
         "\\bfetch\\s*\\(": [
           "apps/studio/src/environment-doctor-client.ts",
-          "apps/studio/src/jobs-center-client.ts"
+          "apps/studio/src/jobs-center-client.ts",
+          "apps/studio/src/ledger-client.ts"
         ]
       }
     },

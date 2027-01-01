@@ -370,6 +370,32 @@ export class ChangeTracker {
     });
   }
 
+  // Stable only for this daemon lifetime. No paths or workspace IDs leave the tracker.
+  readonly #historySalt = randomUUID();
+
+  readHistory(before = Number.MAX_SAFE_INTEGER) {
+    this.#assertReady();
+    if (!Number.isSafeInteger(before) || before < 1) throw new RangeError('Invalid history cursor.');
+    const rows = this.#database.read(db => db.prepare(`
+      SELECT seq, workspace_id, path, origin, dirty, observed_at
+      FROM gd_change_path_events WHERE seq < ? ORDER BY seq DESC LIMIT 26
+    `).all(before) as unknown as Pick<PathEventRow, 'seq'|'workspace_id'|'path'|'origin'|'dirty'|'observed_at'>[]);
+    const entries = rows.slice(0, 25).map(row => {
+      const workspace = text(row.workspace_id, 'workspace');
+      const path = text(row.path, 'file');
+      const fileRef = createHash('sha256').update(JSON.stringify([this.#historySalt, workspace, path]))
+        .digest('hex').slice(0, 16);
+      const occurredAt = new Date(text(row.observed_at, 'timestamp')).toISOString();
+      return Object.freeze({
+        sequence: integer(row.seq, 'sequence'), occurredAt, fileRef,
+        origin: asOrigin(row.origin), dirty: integer(row.dirty, 'dirty') === 1,
+      });
+    });
+    return Object.freeze({
+      entries: Object.freeze(entries), nextBefore: rows.length > 25 ? entries[24]!.sequence : null,
+    });
+  }
+
   async snapshot(workspaceId: WorkspaceId): Promise<ChangeTrackingSnapshot> {
     this.#assertReady();
     const captured = await this.#capture(workspaceId);

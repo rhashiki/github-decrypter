@@ -141,6 +141,10 @@ try {
   const pureAi = await tracker.completeAiChange(pureAiSession.id, { jobId: pureAiJob.id, token: 'allow' });
   assert.equal(pureAi.snapshot.paths.find((path) => path.path === 'ai-only.txt')?.origin, 'ai');
   assert.equal(pureAi.snapshot.counts.ai, 1);
+  const history = tracker.readHistory();
+  for (const origin of ['human','ai','mixed']) assert.ok(history.entries.some(row => row.origin === origin));
+  assert.ok(!JSON.stringify(history).includes('ai-only.txt'));
+  assert.ok(!JSON.stringify(history).includes(workspace.id));
 
   writeFileSync(join(repoRoot, 'ai-only.txt'), `${aiMarker}\nexternal drift\n`);
   tick();

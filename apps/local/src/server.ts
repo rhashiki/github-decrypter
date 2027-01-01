@@ -154,6 +154,8 @@ export interface LocalRuntimeServerContext {
   getDatabaseStatus(): LocalDatabaseStatus | null;
   getJobEngineStatus(): DurableJobEngineStatus;
   getJobsCenter(): JobsCenter;
+  readChanges(before?: number): ReturnType<import('./change-tracker.js').ChangeTracker['readHistory']>;
+  readApprovals(before?: number): ReturnType<import('./transaction-ledger.js').TransactionLedger['readPage']>;
   getRecoveryStatus(): CrashRecoveryStatus;
   getOfflineExecutionStatus(): OfflineExecutionStatus;
   getCapabilitySecurityStatus(): CapabilitySecurityStatus;
@@ -411,6 +413,38 @@ function rejectJobsCenterClient(response: ServerResponse): void {
   });
 }
 
+function serveLedger(request: IncomingMessage, response: ServerResponse, context: LocalRuntimeServerContext, url: URL): void {
+  const origin = request.headers.origin;
+  const fail = (status: number) => writeJson(response, status, { error: 'History request rejected.' });
+  if (request.headers.host !== '127.0.0.1:' + request.socket.localPort || !origin
+    || !/^http:\/\/(127\.0\.0\.1|localhost):(5173|4173)$/.test(origin)) return fail(403);
+  response.setHeader('access-control-allow-origin', origin);
+  response.setHeader('vary', 'Origin');
+  if (request.method === 'OPTIONS') {
+    response.setHeader('access-control-allow-methods', 'GET, OPTIONS');
+    response.setHeader('access-control-allow-headers', 'x-github-decrypter-client');
+    response.writeHead(204).end();
+    return;
+  }
+  if (request.method !== 'GET') return fail(405);
+  if (request.headers['x-github-decrypter-client'] !== 'gd-studio-ledger/1') return fail(403);
+  const params = url.searchParams;
+  const feed = params.get('feed');
+  if (feed !== 'approvals' && feed !== 'changes') return fail(400);
+  for (const key of params.keys()) {
+    if ((key !== 'feed' && key !== 'before') || params.getAll(key).length !== 1) return fail(400);
+  }
+  const raw = params.get('before');
+  const before = raw === null ? undefined : Number(raw);
+  if (raw !== null && (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(before))) return fail(400);
+  try {
+    const page = feed === 'changes' ? context.readChanges(before) : context.readApprovals(before);
+    writeJson(response, 200, { schema: 'gd-studio-ledger/1', feed, entries: page.entries, nextBefore: page.nextBefore });
+  } catch (error) {
+    fail(error instanceof RangeError ? 400 : 503);
+  }
+}
+
 async function handleJobsCenter(
   request: IncomingMessage,
   response: ServerResponse,
@@ -606,6 +640,7 @@ export function createLocalRuntimeHttpServer(context: LocalRuntimeServerContext)
       writeJson(response, 200, buildEnvironmentDoctorReport(health, context.now()));
       return;
     }
+    if (url.pathname === '/v1/transaction-ledger') return serveLedger(request, response, context, url);
     if (await handleJobsCenter(request, response, context, url)) return;
     if (request.method === 'POST' && url.pathname === '/v1/handshake') {
       await handleHandshake(request, response, context);

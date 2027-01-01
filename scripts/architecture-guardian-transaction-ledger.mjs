@@ -10,6 +10,16 @@ assert.match(model, /Pick<AuditLedger, 'status' \| 'getBySequence'>/);
 assert.match(model, /scanned < 256/);
 assert.match(model, /limit > 100/);
 assert.doesNotMatch(model, /\.append\(|\.metadata\b|\.actor\b|\.receipt\b|\bfetch\(|node:|\.transaction\(/);
-assert.doesNotMatch(read('apps/local/src/server.ts'), /\/v1\/transaction-ledger/);
+const server = read('apps/local/src/server.ts');
+const boundary = server.slice(server.indexOf('function serveLedger('), server.indexOf('async function handleJobsCenter('));
+assert.ok(server.includes("url.pathname === '/v1/transaction-ledger'"));
+for (const marker of ["request.method !== 'GET'", 'request.headers.host', 'request.headers.origin',
+  'gd-studio-ledger/1', 'context.readChanges(before)', 'context.readApprovals(before)']) assert.ok(boundary.includes(marker));
+assert.doesNotMatch(boundary, /\.append\(|\.metadata|\.receipt|\.actor|\.transaction\(|\.path\b/);
+const client = read('apps/studio/src/ledger-client.ts');
+assert.ok(client.includes('http://127.0.0.1:43110/v1/transaction-ledger'));
+assert.equal(client.match(/\bfetch\s*\(/g)?.length, 1);
+assert.doesNotMatch(client, /POST|PUT|DELETE|PATCH|localStorage|indexedDB/);
+assert.ok(read('apps/studio/src/App.tsx').includes('<TransactionHistory />'));
 assert.match(read('apps/local/src/daemon.ts'), /new TransactionLedger\(this\.#audit\)/);
 console.log('Build 77 local read-only history boundary passed');

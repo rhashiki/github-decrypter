@@ -265,6 +265,8 @@ export class LocalRuntimeDaemon {
         getDatabaseStatus: () => this.#database.status,
         getJobEngineStatus: () => this.#jobs.status(),
         getJobsCenter: () => this.#jobsCenter,
+        readChanges: before => this.#changeTracking.readHistory(before),
+        readApprovals: before => this.transactionLedger.readPage(25, before),
         getRecoveryStatus: () => this.#recovery.status,
         getOfflineExecutionStatus: () => this.#offline.status(),
         getCapabilitySecurityStatus: () => this.#capabilities.status(),
