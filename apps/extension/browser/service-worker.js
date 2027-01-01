@@ -105,7 +105,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.type === PAGE_CONTEXT_TYPE) {
     if (!validObservedAt(message.observedAt)) return false;
-    void chrome.action.setTitle({ tabId, title: 'GitHub Decrypter — GitHub bridge active' });
+    void chrome.action.setTitle({ tabId, title: 'Vortex Axis AI — GitHub bridge active' });
     sendResponse(helloResponse());
     return false;
   }
@@ -114,7 +114,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (!validObservedAt(message.observedAt)) return false;
     const repository = validRepository(message.repository, senderUrl);
     if (!repository) return false;
-    void chrome.action.setTitle({ tabId, title: `Open ${repository.fullName} in GitHub Decrypter` });
+    void chrome.action.setTitle({ tabId, title: `Open ${repository.fullName} in Vortex Axis AI` });
     sendResponse(helloResponse());
     return false;
   }

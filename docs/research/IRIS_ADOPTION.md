@@ -1,4 +1,4 @@
-# Iris — Vortex Ars Adoption Record
+# Iris — Vortex Axis AI Adoption Record
 
 Status: **Direct integration candidate**
 

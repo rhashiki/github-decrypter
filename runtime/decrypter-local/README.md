@@ -1,8 +1,8 @@
-# GitHub Decrypter Local Runtime — inherited source asset
+# Vortex Axis AI Local Runtime — inherited source asset
 
-This directory contains the local-inference implementation inherited from the predecessor project and preserved by Build 3/4 because its Ollama, vLLM, worker, health-check and homologation ideas belong in GitHub Decrypter V1.
+This directory contains the local-inference implementation inherited from the predecessor project and preserved by Build 3/4 because its Ollama, vLLM, worker, health-check and homologation ideas belong in Vortex Axis AI V1.
 
-It is **not** yet the final GitHub Decrypter daemon. Build 6+ moves reusable pieces into the monorepo/local-runtime architecture; Build 34 later completes the Local AI Runtime.
+It is **not** yet the final Vortex Axis AI daemon. Build 6+ moves reusable pieces into the monorepo/local-runtime architecture; Build 34 later completes the Local AI Runtime.
 
 ## Preserved capabilities
 
@@ -18,7 +18,7 @@ It is **not** yet the final GitHub Decrypter daemon. Build 6+ moves reusable pie
 
 The stable served-model id `decrypter-local` and some inherited control-plane environment/endpoint names remain temporarily inside these source files so the preserved implementation stays internally coherent until its physical migration. They are technical compatibility identifiers, not the product name or a hosted-product authority.
 
-No inherited hosted control plane is authoritative for GitHub Decrypter. The final runtime must use the local daemon, durable jobs, provider contracts and security boundaries defined by `docs/product/`.
+No inherited hosted control plane is authoritative for Vortex Axis AI. The final runtime must use the local daemon, durable jobs, provider contracts and security boundaries defined by `docs/product/`.
 
 ## Default model
 

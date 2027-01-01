@@ -4,7 +4,7 @@ Status: **ADOPTED by product owner**
 
 ## Purpose
 
-Vortex Ars AI must be able to use deep specialist expertise without turning every specialty into a new autonomous agent, authority principal, tool owner, or permanent context burden.
+Vortex Axis AI must be able to use deep specialist expertise without turning every specialty into a new autonomous agent, authority principal, tool owner, or permanent context burden.
 
 The canonical Vortex team remains the ten named specialist agents established by the existing Agent Runtime / Agent Orchestrator architecture. A new class of **Specialist Profiles** is introduced beneath those agents.
 

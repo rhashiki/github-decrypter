@@ -1,4 +1,4 @@
-# GitHub Decrypter — Frozen V1 Scope
+# Vortex Axis AI — Frozen V1 Scope
 
 Status: FROZEN
 
@@ -8,9 +8,9 @@ This document defines the historically frozen V1.0 scope. The roadmap may split 
 
 Constitutional Amendment 005 explicitly expands and clarifies this frozen scope without deleting its historical record.
 
-For Vortex Ars AI V1:
+For Vortex Axis AI V1:
 
-- the canonical intelligence presented to the user is **Vortex Ars AI**;
+- the canonical intelligence presented to the user is **Vortex Axis AI**;
 - historical provider/model references below describe implementation-era technical foundations only and do not authorize a provider/model picker, BYOK requirement or third-party AI branding in the canonical product experience;
 - core Vortex intelligence must not require user AI-provider keys;
 - Tokenless UX remains mandatory: users do not manage raw token budgets as a product control;
@@ -24,7 +24,7 @@ For Vortex Ars AI V1:
 The original bullets below remain as historical frozen-scope text except where Amendment 005 explicitly supersedes product presentation or adds mapped acceptance responsibility.
 
 ## Product Foundation
-- independent GitHub Decrypter repository and Build numbering
+- independent Vortex Axis AI repository and Build numbering
 - product constitution, architecture rules, non-goals, RFC process, Definition of Done
 - monorepo foundation
 - versioned shared protocol
@@ -52,7 +52,7 @@ The original bullets below remain as historical frozen-scope text except where A
 - GitHub provider/adapter
 - repositories, branches, commits, issues, pull requests, checks, Actions, metadata, and workflow visibility needed by the Studio
 - lightweight Chrome extension
-- repository detection, FAB, launcher, connection status, and Open in GitHub Decrypter flow
+- repository detection, FAB, launcher, connection status, and Open in Vortex Axis AI flow
 
 ## Studio
 - React + TypeScript Studio
@@ -209,4 +209,4 @@ The original bullets below remain as historical frozen-scope text except where A
 - internal alpha, dogfooding, closed beta, stabilization, release candidate, V1 release gate
 
 ## V1 Completion Criterion
-V1 is not complete until the end-to-end workflow works: GitHub repository -> Open in GitHub Decrypter -> local workspace -> large request -> requirement/task compilation -> Plan -> approved Build -> tool/agent execution -> live Preview -> validation -> diff -> commit -> push -> PR -> optional backend/deploy/domain workflows, with eligible local jobs able to survive browser closure and recover from interruption.
+V1 is not complete until the end-to-end workflow works: GitHub repository -> Open in Vortex Axis AI -> local workspace -> large request -> requirement/task compilation -> Plan -> approved Build -> tool/agent execution -> live Preview -> validation -> diff -> commit -> push -> PR -> optional backend/deploy/domain workflows, with eligible local jobs able to survive browser closure and recover from interruption.

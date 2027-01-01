@@ -1,6 +1,6 @@
 # External Repository Candidates — Build-Gated Backlog
 
-This file is the canonical backlog of external GitHub sources that may accelerate future Vortex Ars AI builds.
+This file is the canonical backlog of external GitHub sources that may accelerate future Vortex Axis AI builds.
 
 ## Operating rule
 

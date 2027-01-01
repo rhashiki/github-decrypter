@@ -6,7 +6,7 @@ import {
 } from '../packages/context/src/knowledge-graph.js';
 
 const nodes=[
-  {id:'repository:vortex',kind:'repository' as const,label:'Vortex Ars AI',sourceRefs:['repo:#root']},
+  {id:'repository:vortex',kind:'repository' as const,label:'Vortex Axis AI',sourceRefs:['repo:#root']},
   {id:'module:checkout',kind:'module' as const,label:'Checkout module',sourceRefs:['src/checkout/#module']},
   {id:'file:src/checkout/service.ts',kind:'file' as const,label:'checkout service',sourceRefs:['src/checkout/service.ts#L1-L120']},
   {id:'file:src/api/router.ts',kind:'file' as const,label:'API router',sourceRefs:['src/api/router.ts#L1-L80']},

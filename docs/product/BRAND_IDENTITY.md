@@ -1,16 +1,23 @@
-# GitHub Decrypter — Identity Contract
+# Vortex Axis AI — Identity Contract
 
-Status: **FROZEN BY BUILD 5**
+Display name updated by the product owner on 2027-01-01. Build 5 compatibility identifiers remain stable.
 
 ## Canonical product identity
 
-- Product: `GitHub Decrypter`
+- Product: `Vortex Axis AI`
 - Repository: `rhashiki/github-decrypter`
 - Product id: `github-decrypter`
 - Pre-V1 extension version for Build 5: `0.0.5`
 - Storage prefix: `gd_`
 - Protocol/schema prefix: `gd-`
-- Local runtime display name: `GitHub Decrypter Local Runtime`
+- Local runtime display name: `Vortex Axis AI Local Runtime`
+
+## Name and continuity
+
+Axis honors C2, the cervical vertebra that forms a pivot with the atlas (C1).
+The name reflects how the product coordinates specialized agents around a shared project.
+Use Vortex Axis AI for the product and Vortex Axis for compact launcher labels.
+Keep the internal team key `vortex-ars-ai`, existing database directories, package names and protocol identifiers stable so earlier installations retain their data.
 
 ## Authority rules
 

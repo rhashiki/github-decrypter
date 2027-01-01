@@ -2,7 +2,7 @@
 
 Status: **INTAKE ONLY — UNREVIEWED**
 
-Purpose: preserve user-supplied GitHub repositories that may accelerate future Vortex Ars AI Builds without forcing bulk research, premature adoption or trial-and-error reinvention.
+Purpose: preserve user-supplied GitHub repositories that may accelerate future Vortex Axis AI Builds without forcing bulk research, premature adoption or trial-and-error reinvention.
 
 ## Mandatory usage rule
 

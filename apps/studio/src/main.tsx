@@ -9,7 +9,7 @@ import './viktor-toggle.css';
 import './diff-viewer.css';
 
 const root = document.getElementById('root');
-if (!root) throw new Error('Vortex Ars Studio root element is missing.');
+if (!root) throw new Error('Vortex Axis AI Studio root element is missing.');
 
 createRoot(root).render(
   <StrictMode>

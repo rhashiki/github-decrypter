@@ -101,7 +101,7 @@ export function StudioApp() {
         <div className="studio-brand">
           <span className="studio-brand-mark" aria-hidden="true">V</span>
           <div>
-            <strong>Vortex Ars</strong>
+            <strong>Vortex Axis AI</strong>
             <span>{workspaceLabel}</span>
           </div>
         </div>
@@ -208,7 +208,7 @@ export function StudioApp() {
             <span className="studio-viktor-orb" aria-hidden="true" />
             <div>
               <strong>Viktor</strong>
-              <span>Vortex Ars Interaction Layer</span>
+              <span>Vortex Axis AI Interaction Layer</span>
             </div>
           </div>
           <ViktorToggle />
@@ -218,7 +218,7 @@ export function StudioApp() {
           <div className="studio-message studio-message-assistant">
             <span className="studio-message-label">Viktor</span>
             <p>
-              This Studio shell now follows the Vortex Ars visual direction. Existing Build capabilities stay
+              This Studio shell now follows the Vortex Axis AI visual direction. Existing Build capabilities stay
               authoritative; future surfaces remain visibly locked until their owning Builds arrive.
             </p>
           </div>
@@ -318,7 +318,7 @@ export function StudioApp() {
               <section className="studio-overview" aria-labelledby="studio-overview-title">
                 <Stack gap="lg">
                   <Status tone="success" label="Adaptive User Profile active for this session" />
-                  <SectionHeading eyebrow="Vortex Ars · adaptive experience">
+                  <SectionHeading eyebrow="Vortex Axis AI · adaptive experience">
                     <h1 id="studio-overview-title">{experience?.headline}</h1>
                   </SectionHeading>
                   <p>
@@ -420,7 +420,7 @@ export function StudioApp() {
       </WorkbenchPanel>
 
       <WorkbenchStatusBar className="studio-statusbar">
-        <span className="studio-status-brand">Vortex Ars</span>
+        <span className="studio-status-brand">Vortex Axis AI</span>
         <span>Build {STUDIO_BUILD}</span>
         <span>Offline-capable shell</span>
         <span>Profile: {profile ? 'session only' : 'not initialized'}</span>

@@ -4,7 +4,7 @@ Status: **ADOPTED BY PRODUCT OWNER — IMPLEMENTATION MAPPED TO BUILD 64**
 
 ## Purpose
 
-The product owner requires architectural integrity and controlled evolution to become a structural property of Vortex Ars AI rather than a best-effort convention or a behavior that depends on model memory.
+The product owner requires architectural integrity and controlled evolution to become a structural property of Vortex Axis AI rather than a best-effort convention or a behavior that depends on model memory.
 
 The governing principle is:
 
@@ -14,7 +14,7 @@ This amendment adopts **Heimdall — Architecture Guardian** as the tenth canoni
 
 ## Constitutional definition
 
-1. **Heimdall is the tenth canonical specialist agent of Vortex Ars AI.**
+1. **Heimdall is the tenth canonical specialist agent of Vortex Axis AI.**
 2. Heimdall owns architectural-integrity and architectural-conformance analysis, not architectural design authority.
 3. Leonardo remains the architecture/design specialist responsible for proposing and evolving architecture deliberately.
 4. The deterministic **Architecture Guardian introduced by Build 9 remains the machine-enforced architectural gate**. Heimdall does not replace it and cannot override it.
@@ -35,7 +35,7 @@ The earlier wording does not reserve ordinal slot 10. Heimdall is the tenth cano
 
 ## Controlled architectural evolution
 
-Before a relevant change enters implementation, Vortex Ars AI must be capable of determining:
+Before a relevant change enters implementation, Vortex Axis AI must be capable of determining:
 
 - where the responsibility belongs;
 - what domains/modules the change may affect;
@@ -67,7 +67,7 @@ Build ownership and runtime policy may refine the exact orchestration sequence, 
 
 ## Architecture Contract
 
-Vortex Ars AI must evolve toward a canonical, machine-readable **Architecture Contract** representing at minimum, where applicable:
+Vortex Axis AI must evolve toward a canonical, machine-readable **Architecture Contract** representing at minimum, where applicable:
 
 - domain/module ownership;
 - allowed dependency direction;
@@ -119,7 +119,7 @@ Heimdall may consume and evaluate Ledger records. Heimdall may not silently rewr
 
 ## Refactor Before Feature
 
-When a requested feature would push an existing module beyond acceptable architectural boundaries, Vortex Ars AI must prefer:
+When a requested feature would push an existing module beyond acceptable architectural boundaries, Vortex Axis AI must prefer:
 
 1. explicit decomposition/refactor;
 2. preservation and validation of existing behavior;

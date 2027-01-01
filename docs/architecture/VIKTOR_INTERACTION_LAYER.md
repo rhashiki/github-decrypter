@@ -4,7 +4,7 @@ Status: **CANONICAL ARCHITECTURE — BUILD 64 ACTIVATION FOUNDATION IMPLEMENTED;
 
 ## Role
 
-Viktor is the canonical real-time communication surface between the user and Vortex Ars AI.
+Viktor is the canonical real-time communication surface between the user and Vortex Axis AI.
 
 Viktor is **not an agent** and is **not an execution authority**. It is a conversational presence layer that binds voice, text, project context, Preview context and coordinated agent output into one coherent user experience.
 

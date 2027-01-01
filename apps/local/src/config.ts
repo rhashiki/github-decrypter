@@ -12,7 +12,7 @@ export interface LocalRuntimeConfig {
 
 export function assertLoopbackHost(host: string): void {
   if (host !== '127.0.0.1' && host !== '::1') {
-    throw new TypeError('GitHub Decrypter Local Runtime may bind only to a loopback address.');
+    throw new TypeError('Vortex Axis AI Local Runtime may bind only to a loopback address.');
   }
 }
 

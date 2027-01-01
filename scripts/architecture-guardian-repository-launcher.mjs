@@ -40,8 +40,8 @@ if (!rule || policy.currentBuild < 26 || rule.repositoryLauncherBuild !== 26) {
   }
 
   for (const marker of [
-    "FAB_ID = 'gd-repository-launcher-fab'", "document.createElement('button')", "button.textContent = 'GD'",
-    "button.setAttribute('aria-label', 'Open in GitHub Decrypter')", 'document.documentElement.appendChild(button)',
+    "FAB_ID = 'gd-repository-launcher-fab'", "document.createElement('button')", "button.textContent = 'VA'",
+    "button.setAttribute('aria-label', 'Open in Vortex Axis AI')", 'document.documentElement.appendChild(button)',
     'OPEN_REPOSITORY_TYPE', 'button.onclick = () =>',
   ]) if (!content.includes(marker)) violations.push({ code: 'AG244', message: 'Repository FAB invariant missing.', detail: marker });
   for (const forbidden of [/\.innerHTML\s*=/, /insertAdjacentHTML/, /document\.write\s*\(/, /eval\s*\(/, /new Function\s*\(/]) {

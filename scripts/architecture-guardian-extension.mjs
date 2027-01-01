@@ -30,7 +30,7 @@ if (!rule || rule.ownerRoot !== 'apps/extension' || rule.minimumBuild !== 25) {
     const firstContent = contentScripts[0] ?? {};
     if (
       manifest.manifest_version !== rule.manifestVersion
-      || manifest.name !== 'GitHub Decrypter'
+      || manifest.name !== 'Vortex Axis AI'
       || manifest.background?.service_worker !== rule.serviceWorker
       || JSON.stringify(manifest.host_permissions ?? []) !== JSON.stringify(rule.hostAllowlist)
       || contentScripts.length !== 1

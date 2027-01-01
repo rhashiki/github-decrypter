@@ -46,6 +46,6 @@ export function isProtocolEnvelope(value: unknown): value is ProtocolEnvelope {
 
 export function assertProtocolEnvelope(value: unknown): asserts value is ProtocolEnvelope {
   if (!isProtocolEnvelope(value)) {
-    throw new TypeError('Invalid GitHub Decrypter protocol envelope.');
+    throw new TypeError('Invalid Vortex Axis AI protocol envelope.');
   }
 }

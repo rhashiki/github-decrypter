@@ -1,4 +1,4 @@
-# Vortex Ars AI — Global Definition of Done
+# Vortex Axis AI — Global Definition of Done
 
 A Build is DONE only when every applicable item below is satisfied. Functional appearance alone is insufficient.
 
@@ -32,7 +32,7 @@ A Build is DONE only when every applicable item below is satisfied. Functional a
 - ordinary substantive build requests target Release Candidate quality by default
 
 ## One Intelligence / Tokenless UX
-- canonical user-facing intelligence is Vortex Ars AI
+- canonical user-facing intelligence is Vortex Axis AI
 - core Vortex intelligence works through the supported local path without requiring any external AI-provider API key
 - optional BYOK may exist only as an advanced user-funded accelerator and is never required for core operation
 - normal product UX does not require provider/model shopping

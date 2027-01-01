@@ -1,6 +1,6 @@
 # Agent Runtime
 
-Build 58 introduces the canonical Named Agent System registry for Vortex Ars AI.
+Build 58 introduces the canonical Named Agent System registry for Vortex Axis AI.
 
 ## Authority
 

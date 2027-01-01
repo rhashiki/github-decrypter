@@ -24,7 +24,7 @@ for (const file of [
 const policy = json('architecture.guardian.json');
 assert.equal(policy.schema, 'gd-architecture-guardian/1');
 assert.ok(Number.isSafeInteger(policy.currentBuild) && policy.currentBuild >= 9, 'Architecture Guardian must not regress below Build 9');
-assert.equal(policy.product, 'GitHub Decrypter');
+assert.equal(policy.product, 'Vortex Axis AI');
 assert.equal(policy.northStar.sourceSha256, '256c9677407ef3cc5608d62908fb39fbe24e618b799192ab89f315033b90c718');
 assert.equal(policy.northStar.requiredPrinciples.length, 22);
 assert.equal(policy.northStar.requiredRoadmapBlocks.length, 11);
