@@ -196,9 +196,9 @@ export function createCodeIntelligenceToolRegistrations(
           }
         }
         const index = buildCodeIntelligenceIndex(files);
-        const result = query.kind === 'semantic-definitions' || query.kind === 'semantic-references'
-          ? resolveCodeSemantics(files, query)
-          : queryCodeIntelligence(index, query);
+        const result = 'term' in query
+          ? queryCodeIntelligence(index, query)
+          : resolveCodeSemantics(files, query);
         const dependencies = buildCodeDependencyGraph(index);
         return JSON.parse(JSON.stringify({
           ...result,
