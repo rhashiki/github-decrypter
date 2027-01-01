@@ -1,5 +1,5 @@
 export const PRODUCT_ID = 'github-decrypter';
-export const PRODUCT_NAME = 'GitHub Decrypter';
+export const PRODUCT_NAME = 'Vortex Axis AI';
 export const VERSION = '0.0.5';
 export const TRUST_PROTOCOL_VERSION = '1.0.0';
 

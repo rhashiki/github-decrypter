@@ -4,7 +4,7 @@ Status: **ADOPTED BY PRODUCT OWNER — IMPLEMENTATION MAPPED TO BUILD 64**
 
 ## Purpose
 
-The product owner requires Viktor to be activated only through an explicit user-controlled toggle in the Vortex Ars AI interface.
+The product owner requires Viktor to be activated only through an explicit user-controlled toggle in the Vortex Axis AI interface.
 
 This amendment refines Constitutional Amendment 002 without changing Viktor's identity, agent relationship, voice profile, execution boundaries or Build ownership model.
 
@@ -15,7 +15,7 @@ This amendment refines Constitutional Amendment 002 without changing Viktor's id
 3. The first activation that requires microphone access must request the applicable platform/browser microphone permission through the normal permission flow.
 4. Switching the toggle to `OFF` must immediately stop microphone capture, end or disconnect realtime voice transport, cancel pending assistant audio playback where technically possible and release microphone/media resources.
 5. Viktor must not silently reactivate because it was enabled in a previous application session.
-6. Text interaction with Vortex Ars AI remains available independently of the Viktor voice toggle unless another product rule explicitly disables it.
+6. Text interaction with Vortex Axis AI remains available independently of the Viktor voice toggle unless another product rule explicitly disables it.
 7. Toggle state is an interaction preference, **not** a capability grant, approval transaction, Scope Lock or execution authority.
 8. Enabling Viktor must never authorize file, Git, database, network, deployment or production mutation.
 9. Disabling Viktor must not destroy canonical conversation history; it ends the voice/presence session while preserving the ordinary Conversation Engine state.

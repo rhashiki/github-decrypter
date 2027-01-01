@@ -2,7 +2,7 @@
 
 Status: **CANONICAL — BUILD 64**
 
-Build 64 activates Ramon as the canonical coordinator of the Vortex Ars AI specialist team.
+Build 64 activates Ramon as the canonical coordinator of the Vortex Axis AI specialist team.
 
 ## Runtime migration
 

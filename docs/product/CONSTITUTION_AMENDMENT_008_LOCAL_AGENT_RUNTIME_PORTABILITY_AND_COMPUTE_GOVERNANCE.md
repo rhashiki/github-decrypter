@@ -4,7 +4,7 @@ Status: **ADOPTED by product owner**
 
 ## Purpose
 
-Vortex Ars AI must remain local-first, model-agnostic internally, resource-bounded, recoverable and safe when running long-lived or parallel agent work on ordinary user hardware.
+Vortex Axis AI must remain local-first, model-agnostic internally, resource-bounded, recoverable and safe when running long-lived or parallel agent work on ordinary user hardware.
 
 This amendment extends Amendment 006 (Local Sovereignty) and Amendment 007 (Specialist Intelligence) with explicit rules for:
 
@@ -19,7 +19,7 @@ This amendment extends Amendment 006 (Local Sovereignty) and Amendment 007 (Spec
 - crash/restart recovery;
 - provider/runtime regression testing.
 
-The user continues to interact with **Vortex Ars AI**. Models/providers remain implementation resources, not product identities or independent authorities.
+The user continues to interact with **Vortex Axis AI**. Models/providers remain implementation resources, not product identities or independent authorities.
 
 ## External architectural reference
 
@@ -42,7 +42,7 @@ The Vortex product identity remains independent of the model/runtime used undern
 
 Canonical rules:
 
-- the default user experience is Vortex Ars AI, not a provider marketplace;
+- the default user experience is Vortex Axis AI, not a provider marketplace;
 - provider/model selection is internal unless the user opens an advanced configuration surface;
 - no local provider/model becomes architectural authority;
 - switching a runtime/model must not alter Product Contract, agent identity, capability, Scope Lock, approval, validation or Architecture Guardian authority;

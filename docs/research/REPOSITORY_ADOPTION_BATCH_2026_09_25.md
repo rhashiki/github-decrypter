@@ -1,6 +1,6 @@
 # External Repository Adoption Batch — 2026-09-25
 
-Status: **Reviewed and mapped into Vortex Ars AI**
+Status: **Reviewed and mapped into Vortex Axis AI**
 
 | Repository | Observed license / constraint | Decision | Useful adoption |
 | --- | --- | --- | --- |

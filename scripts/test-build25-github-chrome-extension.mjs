@@ -37,7 +37,7 @@ if (policy.currentBuild === 25) {
 }
 
 assert.equal(manifest.manifest_version, 3);
-assert.equal(manifest.name, 'GitHub Decrypter');
+assert.equal(manifest.name, 'Vortex Axis AI');
 if (policy.currentBuild === 25) assert.equal(manifest.version, '0.0.25');
 assert.equal(manifest.background?.service_worker, rule.serviceWorker);
 assert.deepEqual(manifest.host_permissions, rule.hostAllowlist);

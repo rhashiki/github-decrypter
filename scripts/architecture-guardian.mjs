@@ -86,7 +86,7 @@ if (policy.schema !== 'gd-architecture-guardian/1') {
 if (!Number.isSafeInteger(policy.currentBuild) || policy.currentBuild < 1) {
   violation('AG002', 'currentBuild must be a positive integer.', policy.currentBuild);
 }
-if (policy.product !== 'GitHub Decrypter') {
+if (policy.product !== 'Vortex Axis AI') {
   violation('AG003', 'Canonical product identity drifted.', policy.product);
 }
 
@@ -335,7 +335,7 @@ if (!exists(localAgentRuntimeAmendmentPath)) {
   const amendment = read(localAgentRuntimeAmendmentPath);
   for (const phrase of [
     'Local Agent Runtime Portability & Compute Governance',
-    'The user continues to interact with **Vortex Ars AI**.',
+    'The user continues to interact with **Vortex Axis AI**.',
     'Every agent/worker/delegate execution must derive its context safety budget from the model/runtime actually selected for that execution.',
     'Dangerous-operation confirmation text is a security boundary.',
     'Models are replaceable. Authority is not.',

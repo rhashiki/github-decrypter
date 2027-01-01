@@ -1,7 +1,7 @@
 # GITHUB DECRYPTER — NORTH STAR MANIFESTO
 
 > Status: DIRETRIZ OFICIAL E NORMATIVA DO PROJETO  
-> Projeto: GitHub Decrypter  
+> Projeto: Vortex Axis AI\
 > Incorporado ao repositório na Build 9 — Architecture Guardian  
 > Fonte recebida: `GitHub_Decrypter_North_Star_Manifesto.txt`  
 > SHA-256 da fonte: `256c9677407ef3cc5608d62908fb39fbe24e618b799192ab89f315033b90c718`
@@ -10,11 +10,11 @@ Este documento é a projeção normativa, versionada no repositório, do manifes
 
 ## 1. North Star
 
-O GitHub Decrypter não existe apenas para gerar código. Ele deve diminuir a distância entre **IDEIA** e **SOFTWARE** e, quando o usuário desejar, entre **USAR SOFTWARE** e **ENTENDER COMO SOFTWARE É CONSTRUÍDO**.
+O Vortex Axis AI não existe apenas para gerar código. Ele deve diminuir a distância entre **IDEIA** e **SOFTWARE** e, quando o usuário desejar, entre **USAR SOFTWARE** e **ENTENDER COMO SOFTWARE É CONSTRUÍDO**.
 
 A experiência-alvo é a de uma equipe de engenharia trabalhando com o usuário, e não a de uma única IA genérica escrevendo código.
 
-O produto deve adaptar a experiência à pessoa. A pessoa não deve precisar se adaptar ao GitHub Decrypter.
+O produto deve adaptar a experiência à pessoa. A pessoa não deve precisar se adaptar ao Vortex Axis AI.
 
 ## 2. Missão
 
@@ -40,7 +40,7 @@ O Mentor e qualquer mecanismo educacional devem ser contextuais e opcionais. Apr
 
 ## 5. Equipe de agentes
 
-O GitHub Decrypter deve ser arquitetado como uma equipe coordenada de especialistas, mantendo uma experiência única para o usuário.
+O Vortex Axis AI deve ser arquitetado como uma equipe coordenada de especialistas, mantendo uma experiência única para o usuário.
 
 Cada agente poderá possuir nome próprio, função, especialidade, personalidade leve, responsabilidades e limites de autoridade. A identidade deve ser memorável sem transformar agentes em personagens caricatos.
 
@@ -131,7 +131,7 @@ Local-first **não** significa software gratuito, recursos infinitos ou processa
 
 O produto não deve prometer "IA infinita", "tokens infinitos" ou uso absolutamente ilimitado.
 
-A formulação comercial correta para modelos locais suportados é equivalente a: **sem cobrança por token do GitHub Decrypter para cada inferência local**, sujeito aos limites reais do hardware, modelo e ambiente.
+A formulação comercial correta para modelos locais suportados é equivalente a: **sem cobrança por token do Vortex Axis AI para cada inferência local**, sujeito aos limites reais do hardware, modelo e ambiente.
 
 ## 15. Model routing
 
@@ -159,7 +159,7 @@ A UI deve mostrar primeiro aquilo que o usuário precisa e revelar recursos avan
 
 ## 19. Modelo comercial oficial
 
-O GitHub Decrypter é um produto comercial pago.
+O Vortex Axis AI é um produto comercial pago.
 
 Modalidades previstas:
 
@@ -211,7 +211,7 @@ O mapeamento oficial para as Builds existentes é definido por `docs/product/NOR
 
 Antes de incluir nova funcionalidade no roadmap, avaliar se ela:
 
-1. aproxima o GitHub Decrypter da missão;
+1. aproxima o Vortex Axis AI da missão;
 2. facilita transformar intenção em software;
 3. melhora a capacidade da equipe de compreender o usuário;
 4. melhora a compreensão do projeto;
@@ -251,7 +251,7 @@ Sem relação clara com a North Star, a funcionalidade deve ser reconsiderada ou
 
 ## 24. Definição normativa do produto
 
-O GitHub Decrypter deverá evoluir para ser um ambiente de desenvolvimento adaptativo, local-first, comercial e orientado à intenção, no qual uma equipe coordenada de agentes especializados compreende o usuário e o projeto, observa e testa o software em execução, constrói dentro de escopo controlado e, quando desejado, ensina programação durante o próprio processo de desenvolvimento.
+O Vortex Axis AI deverá evoluir para ser um ambiente de desenvolvimento adaptativo, local-first, comercial e orientado à intenção, no qual uma equipe coordenada de agentes especializados compreende o usuário e o projeto, observa e testa o software em execução, constrói dentro de escopo controlado e, quando desejado, ensina programação durante o próprio processo de desenvolvimento.
 
 ## 25. North Star final
 
@@ -264,4 +264,4 @@ O GitHub Decrypter deverá evoluir para ser um ambiente de desenvolvimento adapt
 > **Dê autonomia sem esconder os limites reais.**  
 > **Cobre pelo valor da plataforma, não por cada pensamento local da IA.**
 
-Essa é a direção do GitHub Decrypter.
+Essa é a direção do Vortex Axis AI.

@@ -2,7 +2,7 @@
 
 Status: **research inbox only — not audited / not approved for adoption**
 
-This file is the canonical queue of GitHub repositories, organizations, topic pages and specific issues supplied as potential implementation references for future Vortex Ars AI builds.
+This file is the canonical queue of GitHub repositories, organizations, topic pages and specific issues supplied as potential implementation references for future Vortex Axis AI builds.
 
 ## Operating rule
 

@@ -72,7 +72,7 @@ if (policy.currentBuild < extensionActivationBuild) {
     failures.push('activated extension requires an explicit Build 25 extension authority');
   } else {
     for (const host of manifest.host_permissions ?? []) {
-      if (!(extensionRule.hostAllowlist ?? []).includes(host)) failures.push(`activated extension host is outside GitHub Decrypter authority: ${host}`);
+      if (!(extensionRule.hostAllowlist ?? []).includes(host)) failures.push(`activated extension host is outside Vortex Axis AI authority: ${host}`);
     }
     if (manifest.background?.service_worker !== extensionRule.serviceWorker) {
       failures.push('activated extension background must be the Build 25 lightweight service worker');

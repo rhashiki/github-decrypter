@@ -4,7 +4,7 @@
 
 ## Product capability
 
-A user-initiated, browser-only **Diff Viewer** in the Vortex Ars Studio workbench:
+A user-initiated, browser-only **Diff Viewer** in the Vortex Axis AI Studio workbench:
 
 - Two explicitly supplied text sources; paste directly or choose local text/source files through a browser file picker.
 - Bounded, deterministic longest-common-subsequence (LCS) line comparison, with CRLF/LF normalization and exact final-newline awareness.

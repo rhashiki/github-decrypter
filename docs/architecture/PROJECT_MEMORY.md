@@ -1,6 +1,6 @@
 # Project Memory / Shared Agent Operational State — Build 66
 
-Build 66 introduces the canonical durable **Shared Agent Operational State** for Vortex Ars AI.
+Build 66 introduces the canonical durable **Shared Agent Operational State** for Vortex Axis AI.
 
 Project Memory lets specialists share durable project observations without turning conversational memory into a new source of truth.
 

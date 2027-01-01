@@ -4,7 +4,7 @@ Status: **ADOPTED by product owner**
 
 ## Purpose
 
-Vortex Ars AI should absorb proven open-source engineering patterns without turning the product into a dependency collage.
+Vortex Axis AI should absorb proven open-source engineering patterns without turning the product into a dependency collage.
 
 This amendment establishes shared doctrine for evidence-driven local model recommendation, durable/portable low-cost memory, disciplined software execution, write-time quality gates, minimal-solution engineering, deterministic browser/app adapters, embedded agents in generated apps, framework-neutral component intent, database visual intelligence, model-agnostic Media Prompt-as-Code, optional binary analysis and license-aware open-source adoption.
 

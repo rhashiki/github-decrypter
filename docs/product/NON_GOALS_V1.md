@@ -1,4 +1,4 @@
-# GitHub Decrypter — V1 Non-Goals
+# Vortex Axis AI — V1 Non-Goals
 
 Status: FROZEN
 
