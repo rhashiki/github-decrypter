@@ -8,7 +8,7 @@ assert.deepEqual(policy.intelligentUndoAuthority, {
   explicitSnapshots: true, conflictBlocksOutput: true, localDownload: true,
   repositoryMutation: false, automaticReplay: false, network: false, persistence: false,
 });
-const model = read('apps/studio/src/intelligent-undo.ts');
+const model = read('apps/studio/src/intelligent-undo.ts') + read('packages/protocol/src/undo.ts');
 const panel = read('apps/studio/src/IntelligentUndo.tsx');
 assert.match(read('apps/studio/src/App.tsx'), /<IntelligentUndo \/>/);
 assert.match(model, /DIFF_VIEWER_MAX_LINES/);
@@ -28,3 +28,13 @@ const handoff = server.slice(server.indexOf('async function serveUndoHandoff'),s
 for (const term of ['request.socket.remoteAddress', 'request.headers.host', 'request.headers.origin',
   'request.headers.authorization', 'context.redeemUndo']) assert.ok(handoff.includes(term));
 assert.doesNotMatch(handoff, /\.issue\(|\.writeFile|\.approve\(|console\./);
+assert.deepEqual(policy.undoConsoleAuthority, {
+  terminalOnly: true, interactiveOptIn: true, oneShotApproval: true, httpMutation: false,
+});
+const operator = read('apps/local/src/undo-console.ts');
+assert.ok(read('apps/local/src/cli.ts').includes('process.stdin.isTTY && process.stderr.isTTY'));
+for (const term of ['.verifyWrite()', '.approvals.consume(', 'review.preview', 'readUndoText(', 'planUndo(']) {
+  assert.ok(operator.includes(term));
+}
+assert.doesNotMatch(operator, /issueGrant\(|\bfetch\(|node:child_process/);
+assert.doesNotMatch(server, /UndoConsole|interactiveUndo\(|issueInteractive\(|replaceReviewed\(/);

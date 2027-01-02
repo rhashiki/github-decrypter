@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import type { WorkspaceId } from '@github-decrypter/workspace';
 import type { WorkspaceManager } from './workspace-manager.js';
 import type { AiChangeSessionId } from '@github-decrypter/git';
+import type { AiChangeAuthorization } from './change-tracker.js';
 
 export interface UndoCapture {
+  readonly interactive?: boolean;
   readonly path: string;
   readonly beforeHash: string;
   readonly afterHash: string;
@@ -41,15 +43,16 @@ export function readUndoText(manager: WorkspaceManager, workspace: WorkspaceId, 
   } finally { closeSync(fd); }
 }
 
-type Entry = UndoCapture & { before: string; after?: string; timer: NodeJS.Timeout };
+type Entry = UndoCapture & { auth?: AiChangeAuthorization; before: string; after?: string; timer: NodeJS.Timeout };
 
 export class UndoSnapshots {
   readonly #entries = new Map<AiChangeSessionId, Entry>();
   get(id: AiChangeSessionId) { return this.#entries.get(id); }
-  start(id: AiChangeSessionId, capture: UndoCapture, before: string) {
+  ids() { return this.#entries.keys(); }
+  start(id: AiChangeSessionId, capture: UndoCapture, before: string, auth?: AiChangeAuthorization) {
     if (this.#entries.size >= 16) this.drop(this.#entries.keys().next().value!);
     const timer = setTimeout(() => this.drop(id), 15 * 60_000).unref();
-    this.#entries.set(id, { ...capture, before, timer });
+    this.#entries.set(id, { ...capture, before, timer, auth });
   }
   drop(id: AiChangeSessionId) {
     clearTimeout(this.get(id)?.timer);

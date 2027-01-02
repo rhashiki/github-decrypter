@@ -3396,6 +3396,12 @@
     "indexedTypeScriptSemanticNavigation": true,
     "externalSemanticLinkage": false
   },
+  "undoConsoleAuthority": {
+    "terminalOnly": true,
+    "interactiveOptIn": true,
+    "oneShotApproval": true,
+    "httpMutation": false
+  },
   "undoHandoffAuthority": {
     "loopbackOnly": true,
     "singleUse": true,

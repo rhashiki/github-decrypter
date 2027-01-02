@@ -1,7 +1,8 @@
+import { UndoConsole } from '../apps/local/src/undo-console.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync, chmodSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LocalRuntimeDaemon } from '../apps/local/src/index.js';
@@ -30,7 +31,7 @@ try {
   const hash = (s:string) => createHash('sha256').update(s).digest('hex');
   const auth = {jobId,token};
   const {id} = await daemon.changeTracking.beginAiChange(workspace,auth,{
-    path:'a.txt',beforeHash:hash('before'),afterHash:hash('after'),
+    interactive:true,path:'a.txt',beforeHash:hash('before'),afterHash:hash('after'),
   });
   writeFileSync(file,'after');
   await daemon.changeTracking.completeAiChange(id,auth);
@@ -63,10 +64,50 @@ try {
     Date.now = () => expire.expires + 1;
     assert.equal(await daemon.undoHandoff.redeem(expire.code,transaction,fileRef),null);
   } finally { Date.now = now; }
+  const terminal = new UndoConsole(daemon);
+  const refs = transaction + ' ' + fileRef;
+  const load = async () => {
+    const result = await terminal.command('undo ' + refs);
+    assert.match(result, /^Studio code/);
+    assert.equal((await post(result.split(' ').at(-1)!)).status,200);
+  };
+  const command = 'apply ' + refs + ' ' + hash(JSON.stringify([transaction,fileRef,'after','before']));
+  const prepare = async () => {
+    await load();
+    const message = await terminal.command(command);
+    assert.match(message,/Replace /);
+    return message.match(/confirm [0-9a-f]{12}/)![0];
+  };
+  await load();
+  assert.match(await terminal.command(command), /Unavailable/); // overlap
+  writeFileSync(file,'after');
+  const unused = (await terminal.command('undo ' + refs)).split(' ').at(-1)!;
+  await terminal.command('cancel');
+  assert.equal((await post(unused)).status,403);
+  await load();
+  assert.match(await terminal.command('apply ' + refs + ' ' + hash('wrong preview')), /Unavailable/);
+  const cancelled = await prepare();
+  await terminal.command('cancel');
+  assert.match(await terminal.command(cancelled),/Unavailable/);
+  const stale = await prepare();
+  writeFileSync(file,'edited during review');
+  assert.match(await terminal.command(stale),/Unavailable/);
+  assert.equal(readFileSync(file,'utf8'),'edited during review');
+  writeFileSync(file,'after');
+  chmodSync(file,0o640);
+  const confirmation = await prepare();
+  assert.equal(await terminal.command(confirmation),'Undo applied.');
+  assert.equal(readFileSync(file,'utf8'),'before');
+  assert.equal(statSync(file).mode & 0o777,0o640);
+  assert.match(await terminal.command(confirmation),/Unavailable/);
+  writeFileSync(file,'after');
+  const revoked = await prepare();
   const last = await issue();
   await daemon.capabilities.revokeGrant(grant.id,'test revocation');
   assert.equal((await post(last.code)).status,403);
   await assert.rejects(issue());
+  assert.match(await terminal.command(revoked),/Unavailable/);
+  assert.equal(readFileSync(file,'utf8'),'after');
   console.log('Local handoff passed with real grants, origin, expiry, revocation and single-use checks.');
 } finally {
   await daemon.stop();

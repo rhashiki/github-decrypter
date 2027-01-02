@@ -471,7 +471,7 @@ export class ChangeTracker {
   }
 
   async beginAiChange(workspaceId: WorkspaceId, authorization: AiChangeAuthorization, capture?: UndoCapture): Promise<AiChangeSessionRecord> {
-    const requested = capture && { path: capture.path, beforeHash: capture.beforeHash, afterHash: capture.afterHash };
+    const requested = capture && { interactive: capture.interactive === true, path: capture.path, beforeHash: capture.beforeHash, afterHash: capture.afterHash };
     this.#assertReady();
     if (this.#activeSession(workspaceId)) throw new Error('Only one AI change session may be active per workspace.');
     this.#assertJobActive(authorization.jobId);
@@ -537,7 +537,8 @@ export class ChangeTracker {
       `).run(id, workspaceId, authorization.jobId, this.#processInstanceId, baselineJson, digest, baseline.length, startedAt);
     });
 
-    if (requested) this.#undo.start(id, requested, original!);
+    if (requested) this.#undo.start(id, requested, original!,
+      requested.interactive ? { jobId: authorization.jobId, token: authorization.token } : undefined);
     const session = this.getSession(id);
     if (!session) throw new Error('AI change session disappeared after creation.');
     await this.#eventBus?.publish('gd.local.change-tracking.ai-started', {
@@ -807,6 +808,28 @@ export class ChangeTracker {
     await this.#capabilities.assertAuthorized({
       jobId, requirements: [{ capability: 'READ', resource: changeTrackingWorkspaceResource(workspaceId) }],
     }, token);
+  }
+
+  // Only for the trusted local console. Neither credentials nor paths enter ledger responses.
+  interactiveUndo(transaction: string, fileRef: string) {
+    this.#assertReady();
+    for (const id of this.#undo.ids()) {
+      if (sha256(id).slice(0, 16) !== transaction) continue;
+      const item = this.#undo.get(id);
+      const session = this.getSession(id);
+      if (!item?.auth || item.after === undefined || session?.state !== 'completed') break;
+      const {workspaceId} = session;
+      if (sha256(JSON.stringify([this.#historySalt, workspaceId, item.path])).slice(0, 16) !== fileRef
+          || this.#activeSession(workspaceId)) break;
+      this.#assertJobActive(item.auth.jobId);
+      const auth = item.auth;
+      return {
+        id, workspaceId, path: item.path, jobId: auth.jobId,
+        read: () => this.recoverUndo(id, auth),
+        verifyWrite: () => this.#authorizeAi(workspaceId, auth),
+      };
+    }
+    throw new Error('Interactive undo unavailable.');
   }
 
   async recoverUndo(sessionId: AiChangeSessionId, authorization: AiChangeAuthorization) {

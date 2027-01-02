@@ -20,8 +20,20 @@ type Input = { text: string; name: string };
 export function IntelligentUndo({expected}: {expected?: UndoReference}) {
   const [inputs, setInputs] = useState<(Input | undefined)[]>([]);
   const [plan, setPlan] = useState<UndoPlan>();
+  const [fingerprint, setFingerprint] = useState('');
+  const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  useEffect(() => {
+    let active = true;
+    if (expected && live && plan?.status === 'ready' && globalThis.crypto?.subtle) {
+      const bytes = new TextEncoder().encode(JSON.stringify([expected.transaction, expected.fileRef, inputs[2]!.text, plan.text]));
+      void crypto.subtle.digest('SHA-256', bytes).then(hash => {
+        if (active) setFingerprint(Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join(''));
+      }).catch(() => { if (active) setFingerprint(''); });
+    }
+    return () => { active = false; };
+  }, [plan, inputs, expected, live]);
   const transfer = useRef<AbortController | null>(null);
   useEffect(() => () => transfer.current?.abort(), []);
   async function receive(input: HTMLInputElement) {
@@ -35,6 +47,7 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
     setError('');
     try {
       reset(await loadUndo(code, expected, controller.signal));
+      setLive(true);
     } catch {
       setError('Versions unavailable. Check the selected file and get a fresh code from the local runtime.');
     } finally {
@@ -45,7 +58,7 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
   }
   const ready = fields.every((_, i) => inputs[i] !== undefined);
   function reset(next: (Input | undefined)[]) {
-    setInputs(next); setPlan(undefined); setError('');
+    setFingerprint(''); setLive(false); setInputs(next); setPlan(undefined); setError('');
   }
   function update(i: number, text: string, name = 'Pasted text') {
     const next = inputs.slice();
@@ -101,7 +114,7 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
     <header className="diffv-heading">
       <div><small>Build 78 · Local recovery</small>
         <h1 id="undo78-title">Intelligent Undo</h1>
-        <p>Use three versions of the same file. Only include the AI edit you want to reverse between the first two. Your project stays untouched.</p>
+        <p>Use three versions of the same file. Only include the AI edit you want to reverse between the first two. Previewing leaves the project untouched.</p>
       </div>
     </header>
     {expected && !inputs.some(Boolean) &&
@@ -109,6 +122,7 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
         event.preventDefault();
         void receive(event.currentTarget.querySelector('input')!);
       }}>
+        <p>In the local runtime terminal, run <code>undo {expected.transaction} {expected.fileRef}</code> for an interactive session.</p>
         <label>One-time code <input type="password" autoComplete="one-time-code"
           required minLength={32} maxLength={32} disabled={busy} /></label>
         <button className="diffv-primary" disabled={busy} type="submit">Load local versions</button>
@@ -165,6 +179,7 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
         <textarea readOnly rows={6} aria-label="Undo result" value={plan.text}/>
         <span>{plan.text.length} characters</span>
       </div>
+      {expected && live && fingerprint && <p>To replace the project file, review the result and run <code>apply {expected.transaction} {expected.fileRef} {fingerprint}</code> in the same terminal within two minutes. Check the path before confirming.</p>}
       <button className="diffv-primary" type="button" onClick={() => save(plan.text)}>Download a copy</button>
     </div>}
   </section>;

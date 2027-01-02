@@ -35,11 +35,11 @@ resource. The edit itself remains the caller's responsibility.
 ```ts
 const tracker = daemon.changeTracking;
 const session = await tracker.beginAiChange(workspaceId, auth, {
-  path: 'src/example.ts', beforeHash, afterHash,
+  path: 'src/example.ts', beforeHash, afterHash, interactive: true,
 });
 // Execute the approved edit here. On failure call cancelAiChange instead.
 await tracker.completeAiChange(session.id, auth);
-// Later, with an active job and workspace READ permission
+// Optional read-only alternative for an embedded caller
 const ticket = await daemon.undoHandoff.issue(session.id, readAuth);
 // Present ticket.code privately to the local user. Do not log it.
 // Optional manual fallback
@@ -56,18 +56,41 @@ transactions cannot be reconstructed from hashes.
 
 Use Transaction Ledger → File changes → Review undo. For a completed AI
 or mixed change, enter the matching code and choose Load local versions.
-A trusted in-process integration issues codes explicitly. The standalone
-daemon CLI does not issue or print them. Each code is a bearer secret for
+For interactive captures, run the displayed undo command in the terminal
+of the running daemon. The command prints a private code only on a TTY.
+An embedded caller can also issue a read-only transfer directly. Each code is a bearer secret for
 one file and one session. It expires after 60 seconds. A newer code for
 that session replaces it. The local service consumes a code before rechecking
 the job and READ permission and rereading Current. A mismatch consumes the
 code too. No capability token goes to Studio.
 
-Only the dedicated client can request this transfer. It posts to loopback
+The dedicated Studio client posts to loopback
 on port 43110 with the code in the authorization header and both masked
 references in separate headers. Use a trusted Studio origin on port 5173 or
 4173. Never share the code or put it in URLs. Responses use no-store.
-The comparison model itself remains offline. No repository writes or replay.
+The comparison model itself remains offline.
+
+## Operator-authorized application
+
+The host editing integration must opt into interactive capture before an
+edit. This retains its authorization in process memory for the snapshot
+lifetime. No command issues new workspace grants. The job must still be
+active and its original grant must still allow READ and WRITE. Starting
+the CLI alone does not create AI edit sessions.
+
+After loading through the terminal code, review the proposal in Studio.
+Copy the displayed apply command to the same terminal within two minutes.
+Its fingerprint binds the file and transaction references, current text
+and result. Check the target path and counts. Type the unique confirmation
+shown within 30 seconds or enter cancel. A consumed confirmation cannot be
+reused. Manual imports and modified previews cannot authorize a write.
+
+The daemon recomputes the proposal, checks a one-shot approval, verifies
+the file again and replaces it through a temporary file in the same directory.
+The HTTP endpoints accept no writes to the workspace. Close other writers
+during confirmation. The final check and rename are separate OS operations.
+Replacement preserves ordinary mode bits but may change ownership and
+extended attributes. Use this only on locally owned regular files.
 
 Manual JSON imports remain available. Protect saved bundles like source
 code. Matching references catch selection mistakes within one runtime
