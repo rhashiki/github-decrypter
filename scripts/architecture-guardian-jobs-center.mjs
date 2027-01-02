@@ -154,7 +154,7 @@ if (
     || !studioContext.includes(`STUDIO_BUILD = ${studioBuild}`) || !studioContext.includes(`STUDIO_VERSION = '0.0.${studioBuild}'`)
     || !localIdentity.includes(`LOCAL_RUNTIME_BUILD = ${localBuild}`) || !localIdentity.includes(`LOCAL_RUNTIME_VERSION = '0.0.${localBuild}'`)
     || !vite.includes(`PWA_CACHE_NAME = \`\${PWA_CACHE_PREFIX}v${studioBuild}\``)
-    || JSON.stringify(exceptions) !== JSON.stringify(['apps/studio/src/environment-doctor-client.ts','apps/studio/src/jobs-center-client.ts', ...(policy.currentBuild >= 77 ? ['apps/studio/src/ledger-client.ts'] : [])])
+    || JSON.stringify(exceptions) !== JSON.stringify(['apps/studio/src/environment-doctor-client.ts','apps/studio/src/jobs-center-client.ts', ...(policy.currentBuild >= 77 ? ['apps/studio/src/ledger-client.ts'] : []), ...(policy.currentBuild >= 78 ? ['apps/studio/src/undo-handoff.ts'] : [])])
   ) violations.push({ code: 'AG457', message: 'Build 47 root/Studio/Local/PWA identity or fetch allowlist is inconsistent.' });
 
   for (const required of [

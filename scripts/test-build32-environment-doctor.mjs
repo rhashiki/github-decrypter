@@ -53,6 +53,7 @@ assert.match(app, /environmentDoctorOutcome/);
 const allowedStudioFetchClients = ['apps/studio/src/environment-doctor-client.ts'];
 if (policy.currentBuild >= 47) allowedStudioFetchClients.push('apps/studio/src/jobs-center-client.ts');
   if (policy.currentBuild >= 77) allowedStudioFetchClients.push('apps/studio/src/ledger-client.ts');
+  if (policy.currentBuild >= 78) allowedStudioFetchClients.push('apps/studio/src/undo-handoff.ts');
 assert.deepEqual(
   policy.appRules['@github-decrypter/studio'].sourcePatternExceptions['\\bfetch\\s*\\('],
   allowedStudioFetchClients,

@@ -1,3 +1,4 @@
+import { UndoHandoff } from './undo-handoff.js';
 import { TransactionLedger } from './transaction-ledger.js';
 import { createEventBus, type EventBus } from '@github-decrypter/shared';
 import type { AddressInfo } from 'node:net';
@@ -91,6 +92,7 @@ export class LocalRuntimeDaemon {
   readonly #productContracts: ProductContractStore;
   readonly #previewBrowser: PreviewBrowserRuntime;
   readonly #git: GitRuntime;
+  readonly undoHandoff: UndoHandoff;
   readonly #changeTracking: ChangeTracker;
   readonly #githubApp: GitHubAppRuntime;
   readonly #githubProvider: GitHubProvider;
@@ -139,6 +141,7 @@ export class LocalRuntimeDaemon {
       processInstanceId: this.#capabilities.processInstanceId,
       now: this.#now,
     });
+    this.undoHandoff = new UndoHandoff(this.#changeTracking);
     this.#githubApp = options.githubApp ?? createGitHubAppRuntime({
       database: this.#database,
       capabilities: this.#capabilities,
@@ -265,6 +268,7 @@ export class LocalRuntimeDaemon {
         getDatabaseStatus: () => this.#database.status,
         getJobEngineStatus: () => this.#jobs.status(),
         getJobsCenter: () => this.#jobsCenter,
+        redeemUndo: (code, tx, file) => this.undoHandoff.redeem(code, tx, file),
         readChanges: before => this.#changeTracking.readHistory(before),
         readApprovals: before => this.transactionLedger.readPage(25, before),
         getRecoveryStatus: () => this.#recovery.status,
@@ -321,6 +325,7 @@ export class LocalRuntimeDaemon {
     if (this.#state === 'idle' || this.#state === 'stopped' || this.#state === 'stopping') return;
     await this.#transition('stopping', reason);
     await this.#closeServerBestEffort();
+    this.undoHandoff.clear();
     this.#approvals.shutdown();
     this.#githubProvider.shutdown();
     this.#githubApp.shutdown();

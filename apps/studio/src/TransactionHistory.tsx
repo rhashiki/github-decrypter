@@ -38,7 +38,7 @@ function HistoryList({feed}: {feed: Feed}) {
   }, [feed, cursors]);
   if (selected) return <>
     <button type="button" onClick={() => select(undefined)}>Back to changes</button>
-    <p>TX {selected.transaction} · File {selected.fileRef}. Import a matching local bundle from this runtime session. Older entries may have no bundle.</p>
+    <p>TX {selected.transaction} · File {selected.fileRef}. Use a 60-second code from the local runtime or import a matching bundle. Older entries may have no snapshots.</p>
     <IntelligentUndo expected={selected} />
   </>;
   return <>

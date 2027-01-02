@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { loadUndo } from './undo-handoff.js';
+import { useState, useRef, useEffect } from 'react';
 import { decodeUndoBundle, type UndoReference, planUndo, type UndoPlan } from './intelligent-undo.js';
 import { compareExplicitTexts, unifiedDiffPreview, DIFF_VIEWER_MAX_CHARACTERS } from './diff-viewer-model.js';
 import './intelligent-undo.css';
@@ -21,6 +22,27 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
   const [plan, setPlan] = useState<UndoPlan>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const transfer = useRef<AbortController | null>(null);
+  useEffect(() => () => transfer.current?.abort(), []);
+  async function receive(input: HTMLInputElement) {
+    if (!expected || busy) return;
+    const code = input.value.trim();
+    input.value = '';
+    const controller = new AbortController();
+    transfer.current = controller;
+    const timer = setTimeout(() => controller.abort(), 10000);
+    setBusy(true);
+    setError('');
+    try {
+      reset(await loadUndo(code, expected, controller.signal));
+    } catch {
+      setError('Versions unavailable. Check the selected file and get a fresh code from the local runtime.');
+    } finally {
+      clearTimeout(timer);
+      transfer.current = null;
+      setBusy(false);
+    }
+  }
   const ready = fields.every((_, i) => inputs[i] !== undefined);
   function reset(next: (Input | undefined)[]) {
     setInputs(next); setPlan(undefined); setError('');
@@ -82,6 +104,15 @@ export function IntelligentUndo({expected}: {expected?: UndoReference}) {
         <p>Use three versions of the same file. Only include the AI edit you want to reverse between the first two. Your project stays untouched.</p>
       </div>
     </header>
+    {expected && !inputs.some(Boolean) &&
+      <form className="diffv-toolbar" autoComplete="off" onSubmit={event => {
+        event.preventDefault();
+        void receive(event.currentTarget.querySelector('input')!);
+      }}>
+        <label>One-time code <input type="password" autoComplete="one-time-code"
+          required minLength={32} maxLength={32} disabled={busy} /></label>
+        <button className="diffv-primary" disabled={busy} type="submit">Load local versions</button>
+      </form>}
     <div className="diffv-toolbar">
       <label className="diffv-file">Import transaction
         <input type="file" accept=".json" disabled={busy || inputs.some(Boolean)}

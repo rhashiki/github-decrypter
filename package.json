@@ -92,7 +92,7 @@
     "validate:build76": "node scripts/validate-server.mjs --build76",
     "check:build77": "node scripts/architecture-guardian-transaction-ledger.mjs && tsc -p scripts/tsconfig.build77-tests.json && node --import tsx scripts/test-build77-transaction-ledger.ts",
     "validate:build77": "node scripts/validate-server.mjs --build77",
-    "check:build78": "node scripts/architecture-guardian-intelligent-undo.mjs && tsc -p scripts/tsconfig.build78-tests.json && node --import tsx scripts/test-build78-intelligent-undo.ts && node --import tsx scripts/test-build78-recovery.ts",
+    "check:build78": "node scripts/architecture-guardian-intelligent-undo.mjs && tsc -p scripts/tsconfig.build78-tests.json && node --import tsx scripts/test-build78-intelligent-undo.ts && node --import tsx scripts/test-build78-recovery.ts && node --import tsx scripts/test-build78-handoff.ts",
     "validate:build78": "node scripts/validate-server.mjs --build78"
   },
   "devDependencies": {

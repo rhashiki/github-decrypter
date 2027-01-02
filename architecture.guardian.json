@@ -204,7 +204,8 @@
         "\\bfetch\\s*\\(": [
           "apps/studio/src/environment-doctor-client.ts",
           "apps/studio/src/jobs-center-client.ts",
-          "apps/studio/src/ledger-client.ts"
+          "apps/studio/src/ledger-client.ts",
+          "apps/studio/src/undo-handoff.ts"
         ]
       }
     },
@@ -3394,6 +3395,12 @@
     "studioFilesystemAccess": false,
     "indexedTypeScriptSemanticNavigation": true,
     "externalSemanticLinkage": false
+  },
+  "undoHandoffAuthority": {
+    "loopbackOnly": true,
+    "singleUse": true,
+    "ttlMs": 60000,
+    "workspaceMutation": false
   },
   "intelligentUndoAuthority": {
     "explicitSnapshots": true,

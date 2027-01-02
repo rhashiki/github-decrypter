@@ -40,23 +40,39 @@ const session = await tracker.beginAiChange(workspaceId, auth, {
 // Execute the approved edit here. On failure call cancelAiChange instead.
 await tracker.completeAiChange(session.id, auth);
 // Later, with an active job and workspace READ permission
+const ticket = await daemon.undoHandoff.issue(session.id, readAuth);
+// Present ticket.code privately to the local user. Do not log it.
+// Optional manual fallback
 const json = JSON.stringify(await tracker.recoverUndo(session.id, readAuth));
 ```
 
 The runtime keeps at most 16 entries in memory for 15 minutes from start.
 Cancellation, shutdown, eviction or a result that differs from the expected
 output makes recovery unavailable. The file must have a recorded change.
-The ledger and HTTP endpoint retain their metadata-only contract. Older
+The ledger remains metadata-only. Older
 transactions cannot be reconstructed from hashes.
 
-If a trusted caller saves the JSON locally, treat it as source code. Studio
-does not request it over HTTP. Choose Transaction Ledger → File changes →
-Review undo on a completed AI or mixed change and import the matching JSON.
-The two references catch selection mistakes within this runtime instance.
-They cannot authenticate edited JSON. Check the texts and refresh Current
-after subsequent edits. The main Undo screen also accepts standalone bundles
-or manual inputs. No automatic bundle export, repository writes or replay.
-Redo belongs to Build 79.
+## Local Studio transfer
+
+Use Transaction Ledger → File changes → Review undo. For a completed AI
+or mixed change, enter the matching code and choose Load local versions.
+A trusted in-process integration issues codes explicitly. The standalone
+daemon CLI does not issue or print them. Each code is a bearer secret for
+one file and one session. It expires after 60 seconds. A newer code for
+that session replaces it. The local service consumes a code before rechecking
+the job and READ permission and rereading Current. A mismatch consumes the
+code too. No capability token goes to Studio.
+
+Only the dedicated client can request this transfer. It posts to loopback
+on port 43110 with the code in the authorization header and both masked
+references in separate headers. Use a trusted Studio origin on port 5173 or
+4173. Never share the code or put it in URLs. Responses use no-store.
+The comparison model itself remains offline. No repository writes or replay.
+
+Manual JSON imports remain available. Protect saved bundles like source
+code. Matching references catch selection mistakes within one runtime
+instance but cannot authenticate edited JSON. Refresh Current if the
+file changes after loading. Redo belongs to Build 79.
 
 ## Checks
 
