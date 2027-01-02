@@ -108,7 +108,7 @@ assert.match(app, /<JobsCenter \/>/);
 
 assert.deepEqual(
   policy.appRules['@github-decrypter/studio'].sourcePatternExceptions['\\bfetch\\s*\\('],
-  ['apps/studio/src/environment-doctor-client.ts','apps/studio/src/jobs-center-client.ts', ...(policy.currentBuild >= 77 ? ['apps/studio/src/ledger-client.ts'] : [])],
+  ['apps/studio/src/environment-doctor-client.ts','apps/studio/src/jobs-center-client.ts', ...(policy.currentBuild >= 77 ? ['apps/studio/src/ledger-client.ts'] : []), ...(policy.currentBuild >= 78 ? ['apps/studio/src/undo-handoff.ts'] : [])],
 );
 
 console.log(JSON.stringify({

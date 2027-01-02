@@ -1,3 +1,4 @@
+import { readUndoText, UndoSnapshots, type UndoCapture } from './undo-snapshots.js';
 import {
   AI_CHANGE_SESSION_STATES,
   CHANGE_ORIGINS,
@@ -236,6 +237,7 @@ export class ChangeTracker {
   readonly #eventBus?: EventBus<LocalRuntimeEventCatalog>;
   readonly #processInstanceId: string;
   readonly #now: () => string;
+  readonly #undo = new UndoSnapshots();
   #ready = false;
 
   constructor(options: ChangeTrackerOptions) {
@@ -294,6 +296,7 @@ export class ChangeTracker {
   }
 
   async shutdown(reason = 'local runtime stopped'): Promise<number> {
+    this.#undo.clear();
     if (!this.#ready || !this.#database.isOpen) return 0;
     const occurredAt = this.#now();
     const rows = this.#database.read((database) => database.prepare(`
@@ -467,11 +470,13 @@ export class ChangeTracker {
     return snapshot;
   }
 
-  async beginAiChange(workspaceId: WorkspaceId, authorization: AiChangeAuthorization): Promise<AiChangeSessionRecord> {
+  async beginAiChange(workspaceId: WorkspaceId, authorization: AiChangeAuthorization, capture?: UndoCapture): Promise<AiChangeSessionRecord> {
+    const requested = capture && { interactive: capture.interactive === true, path: capture.path, beforeHash: capture.beforeHash, afterHash: capture.afterHash };
     this.#assertReady();
     if (this.#activeSession(workspaceId)) throw new Error('Only one AI change session may be active per workspace.');
     this.#assertJobActive(authorization.jobId);
     await this.#authorizeAi(workspaceId, authorization);
+    if (requested) await this.#authorizeRead(workspaceId, authorization);
     const captured = await this.#capture(workspaceId);
     const latest = this.#latestEvents(workspaceId);
     const currentByPath = new Map(captured.paths.map((path) => [path.path, path]));
@@ -518,6 +523,9 @@ export class ChangeTracker {
     const id = `gd_changesession_${randomUUID()}` as AiChangeSessionId;
     const startedAt = this.#now();
     const baselineJson = JSON.stringify(baseline);
+    const original = requested && readUndoText(this.#workspaces, workspaceId, requested.path);
+    if (requested && (sha256(original!) !== requested.beforeHash || !/^[a-f0-9]{64}$/.test(requested.afterHash)
+      || requested.beforeHash === requested.afterHash)) throw new Error('Invalid undo baseline or expected result.');
 
     this.#database.transaction((database) => {
       this.#insertEvents(database, reconciliation);
@@ -529,6 +537,8 @@ export class ChangeTracker {
       `).run(id, workspaceId, authorization.jobId, this.#processInstanceId, baselineJson, digest, baseline.length, startedAt);
     });
 
+    if (requested) this.#undo.start(id, requested, original!,
+      requested.interactive ? { jobId: authorization.jobId, token: authorization.token } : undefined);
     const session = this.getSession(id);
     if (!session) throw new Error('AI change session disappeared after creation.');
     await this.#eventBus?.publish('gd.local.change-tracking.ai-started', {
@@ -576,6 +586,8 @@ export class ChangeTracker {
     this.#assertJobActive(jobId);
     await this.#authorizeAi(workspaceId, authorization);
 
+    const pending = this.#undo.get(sessionId);
+    if (pending && state === 'completed') await this.#authorizeRead(workspaceId, authorization);
     const baseline = parseBaseline(text(row.baseline_json, 'change session baseline'));
     if (baselineDigest(baseline) !== text(row.baseline_digest, 'change session baseline digest')) {
       throw new Error('AI change session baseline integrity check failed.');
@@ -614,6 +626,15 @@ export class ChangeTracker {
       if (Number(result.changes) !== 1) throw new Error('AI change session completion lost its active-session precondition.');
     });
 
+    if (pending && state === 'completed' && events.some(event => event.path === pending.path)
+        && !after.get(pending.path)?.conflicted) {
+      // An unexpected edit must never be included in the proposed reversal.
+      try {
+        const result = readUndoText(this.#workspaces, workspaceId, pending.path);
+        if (sha256(result) === pending.afterHash) pending.after = result;
+      } catch { /* Missing, replaced or unsupported file. Tracking still completes. */ }
+    }
+    if (pending?.after === undefined) this.#undo.drop(sessionId);
     const session = this.getSession(sessionId);
     if (!session) throw new Error('AI change session disappeared after completion.');
     const snapshot = this.#snapshotFromCapture(captured, this.#latestEvents(workspaceId));
@@ -781,6 +802,52 @@ export class ChangeTracker {
     if (!row) throw new Error(`Unknown durable job ${jobId}.`);
     const state = text(row.state, 'durable job state') as DurableJobState;
     if (isDurableJobTerminalState(state)) throw new Error(`Cannot track AI changes for terminal job ${jobId} (${state}).`);
+  }
+
+  async #authorizeRead(workspaceId: WorkspaceId, { jobId, token }: AiChangeAuthorization) {
+    await this.#capabilities.assertAuthorized({
+      jobId, requirements: [{ capability: 'READ', resource: changeTrackingWorkspaceResource(workspaceId) }],
+    }, token);
+  }
+
+  // Only for the trusted local console. Neither credentials nor paths enter ledger responses.
+  interactiveUndo(transaction: string, fileRef: string) {
+    this.#assertReady();
+    for (const id of this.#undo.ids()) {
+      if (sha256(id).slice(0, 16) !== transaction) continue;
+      const item = this.#undo.get(id);
+      const session = this.getSession(id);
+      if (!item?.auth || item.after === undefined || session?.state !== 'completed') break;
+      const {workspaceId} = session;
+      if (sha256(JSON.stringify([this.#historySalt, workspaceId, item.path])).slice(0, 16) !== fileRef
+          || this.#activeSession(workspaceId)) break;
+      this.#assertJobActive(item.auth.jobId);
+      const auth = item.auth;
+      return {
+        id, workspaceId, path: item.path, jobId: auth.jobId,
+        read: () => this.recoverUndo(id, auth),
+        verifyWrite: () => this.#authorizeAi(workspaceId, auth),
+      };
+    }
+    throw new Error('Interactive undo unavailable.');
+  }
+
+  async recoverUndo(sessionId: AiChangeSessionId, authorization: AiChangeAuthorization) {
+    this.#assertReady();
+    const session = this.getSession(sessionId);
+    if (session?.state !== 'completed') throw new Error('No completed undo session.');
+    this.#assertJobActive(authorization.jobId);
+    await this.#authorizeRead(session.workspaceId, authorization);
+    this.#assertReady();
+    const item = this.#undo.get(sessionId);
+    if (item?.after === undefined) throw new Error('Undo versions unavailable.');
+    const current = readUndoText(this.#workspaces, session.workspaceId, item.path);
+    return Object.freeze({
+      schema: 'axis-undo/1',
+      fileRef: sha256(JSON.stringify([this.#historySalt, session.workspaceId, item.path])).slice(0, 16),
+      transaction: sha256(sessionId).slice(0, 16),
+      before: item.before, after: item.after, current,
+    });
   }
 
   async #authorizeAi(workspaceId: WorkspaceId, authorization: AiChangeAuthorization): Promise<void> {

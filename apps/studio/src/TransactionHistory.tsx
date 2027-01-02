@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { loadHistory, type Feed, type HistoryPage } from './ledger-client.js';
 import './transaction-history.css';
+import { IntelligentUndo } from './IntelligentUndo.js';
+import type { UndoReference } from './intelligent-undo.js';
 
 export function TransactionHistory() {
   const [feed, setFeed] = useState<Feed>('approvals');
@@ -18,6 +20,7 @@ export function TransactionHistory() {
 }
 
 function HistoryList({feed}: {feed: Feed}) {
+  const [selected, select] = useState<UndoReference>();
   const [cursors, setCursors] = useState<number[]>([]);
   const [page, setPage] = useState<HistoryPage>();
   const [failed, setFailed] = useState(false);
@@ -33,6 +36,11 @@ function HistoryList({feed}: {feed: Feed}) {
       .finally(() => clearTimeout(timer));
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [feed, cursors]);
+  if (selected) return <>
+    <button type="button" onClick={() => select(undefined)}>Back to changes</button>
+    <p>TX {selected.transaction} · File {selected.fileRef}. Use a 60-second code from the local runtime or import a matching bundle. Older entries may have no snapshots.</p>
+    <IntelligentUndo expected={selected} />
+  </>;
   return <>
     <p>{feed === 'approvals' ? 'Past decisions do not grant access.' :
       'Matching TX references identify the same AI session. File references reset on restart.'}</p>
@@ -45,6 +53,7 @@ function HistoryList({feed}: {feed: Feed}) {
             <span>{item.detail}<code>{item.reference}</code>
               {item.transaction && <code>{item.transaction}</code>}</span>
             <time dateTime={item.occurredAt}>{new Date(item.occurredAt).toLocaleString()}</time>
+            {item.undoRef && <button type="button" onClick={() => select(item.undoRef)}>Review undo</button>}
           </li>)}</ol>}
     </div>
     <footer>

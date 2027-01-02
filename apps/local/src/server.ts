@@ -154,6 +154,7 @@ export interface LocalRuntimeServerContext {
   getDatabaseStatus(): LocalDatabaseStatus | null;
   getJobEngineStatus(): DurableJobEngineStatus;
   getJobsCenter(): JobsCenter;
+  redeemUndo?: import('./undo-handoff.js').UndoHandoff['redeem'];
   readChanges(before?: number): ReturnType<import('./change-tracker.js').ChangeTracker['readHistory']>;
   readApprovals(before?: number): ReturnType<import('./transaction-ledger.js').TransactionLedger['readPage']>;
   getRecoveryStatus(): CrashRecoveryStatus;
@@ -413,6 +414,33 @@ function rejectJobsCenterClient(response: ServerResponse): void {
   });
 }
 
+async function serveUndoHandoff(request: IncomingMessage, response: ServerResponse, context: LocalRuntimeServerContext) {
+  const origin = request.headers.origin;
+  const reject = () => writeJson(response, 403, { error: 'Undo unavailable.' });
+  if (request.url !== '/v1/undo-handoff' || request.socket.remoteAddress !== '127.0.0.1'
+      || request.headers.host !== '127.0.0.1:' + request.socket.localPort || !origin
+      || !/^http:\/\/(127\.0\.0\.1|localhost):(5173|4173)$/.test(origin)) return reject();
+  response.setHeader('access-control-allow-origin', origin);
+  response.setHeader('vary', 'Origin');
+  if (request.method === 'OPTIONS') {
+    response.setHeader('access-control-allow-methods', 'POST, OPTIONS');
+    response.setHeader('access-control-allow-headers', 'authorization, x-axis-transaction, x-axis-file');
+    response.writeHead(204).end();
+    return;
+  }
+  const tx = request.headers['x-axis-transaction'];
+  const file = request.headers['x-axis-file'];
+  const match = /^Bearer ([a-zA-Z0-9_-]{32})$/.exec(request.headers.authorization ?? '');
+  if (request.method !== 'POST' || !match || typeof tx !== 'string' || typeof file !== 'string'
+      || !/^[a-f0-9]{16}$/.test(tx) || !/^[a-f0-9]{16}$/.test(file)
+      || request.headers['transfer-encoding'] || Number(request.headers['content-length'] ?? 0) !== 0) return reject();
+  try {
+    const bundle = await context.redeemUndo?.(match[1]!, tx, file);
+    if (!bundle) return reject();
+    writeJson(response, 200, bundle);
+  } catch { reject(); }
+}
+
 function serveLedger(request: IncomingMessage, response: ServerResponse, context: LocalRuntimeServerContext, url: URL): void {
   const origin = request.headers.origin;
   const fail = (status: number) => writeJson(response, status, { error: 'History request rejected.' });
@@ -640,6 +668,7 @@ export function createLocalRuntimeHttpServer(context: LocalRuntimeServerContext)
       writeJson(response, 200, buildEnvironmentDoctorReport(health, context.now()));
       return;
     }
+    if (url.pathname === '/v1/undo-handoff') return serveUndoHandoff(request, response, context);
     if (url.pathname === '/v1/transaction-ledger') return serveLedger(request, response, context, url);
     if (await handleJobsCenter(request, response, context, url)) return;
     if (request.method === 'POST' && url.pathname === '/v1/handshake') {

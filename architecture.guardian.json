@@ -1,6 +1,6 @@
 {
   "schema": "gd-architecture-guardian/1",
-  "currentBuild": 77,
+  "currentBuild": 78,
   "product": "Vortex Axis AI",
   "namespace": "gd-",
   "authorities": [
@@ -204,7 +204,8 @@
         "\\bfetch\\s*\\(": [
           "apps/studio/src/environment-doctor-client.ts",
           "apps/studio/src/jobs-center-client.ts",
-          "apps/studio/src/ledger-client.ts"
+          "apps/studio/src/ledger-client.ts",
+          "apps/studio/src/undo-handoff.ts"
         ]
       }
     },
@@ -1989,7 +1990,8 @@
     "diffViewerBuild": 74,
     "terminalBuild": 75,
     "gitPanelBuild": 76,
-    "transactionLedgerBuild": 77
+    "transactionLedgerBuild": 77,
+    "intelligentUndoBuild": 78
   },
   "legacyMigrationRoots": [
     "core",
@@ -3393,6 +3395,27 @@
     "studioFilesystemAccess": false,
     "indexedTypeScriptSemanticNavigation": true,
     "externalSemanticLinkage": false
+  },
+  "undoConsoleAuthority": {
+    "terminalOnly": true,
+    "interactiveOptIn": true,
+    "oneShotApproval": true,
+    "httpMutation": false
+  },
+  "undoHandoffAuthority": {
+    "loopbackOnly": true,
+    "singleUse": true,
+    "ttlMs": 60000,
+    "workspaceMutation": false
+  },
+  "intelligentUndoAuthority": {
+    "explicitSnapshots": true,
+    "conflictBlocksOutput": true,
+    "localDownload": true,
+    "repositoryMutation": false,
+    "automaticReplay": false,
+    "network": false,
+    "persistence": false
   },
   "diffViewerAuthority": {
     "readOnly": true,

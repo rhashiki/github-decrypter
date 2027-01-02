@@ -1,0 +1,6 @@
+.undo78 .diffv-side textarea { min-height: 74px; }
+.undo78 .diffv-name button { font-size: 11px; padding: 4px 7px; }
+.undo78 :is(p, .diffv-toolbar span, .diffv-side span) { font-size: 12px; color: var(--gd-color-text-muted); margin: 0; }
+.undo78 .diffv-side-heading { flex-wrap: wrap; }
+.undo78 .diffv-results { padding: 14px; border: 1px solid var(--gd-color-border); border-radius: 10px; }
+.undo78 code { overflow-wrap: anywhere; user-select: all; }

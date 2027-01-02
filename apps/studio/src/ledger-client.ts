@@ -6,6 +6,7 @@ export interface HistoryItem {
   reference: string;
   detail: string;
   transaction?: string;
+  undoRef?: {transaction: string; fileRef: string};
 }
 export interface HistoryPage { entries: HistoryItem[]; nextBefore: number | null }
 
@@ -36,14 +37,16 @@ export function decodePage(input: unknown, feed: Feed, before = Number.MAX_SAFE_
     if (feed === 'changes') {
       if (typeof fileRef !== 'string' || !/^[a-f0-9]{16}$/.test(fileRef) || typeof dirty !== 'boolean'
         || typeof origin !== 'string' || !['human','ai','mixed','unknown'].includes(origin)) invalid();
+      let undoRef: HistoryItem['undoRef'];
       let session: string | undefined;
       if (transaction !== null) {
         const { ref, state } = object(transaction);
         if (typeof ref !== 'string' || !/^[a-f0-9]{16}$/.test(ref) || typeof state !== 'string'
           || !['active','completed','cancelled','invalidated'].includes(state)) invalid();
+        if (state === 'completed' && (origin === 'ai' || origin === 'mixed')) undoRef = {transaction: ref, fileRef};
         session = 'TX ' + ref + ' · ' + state;
       }
-      return { sequence, occurredAt, label: origin, reference: 'File ' + fileRef, transaction: session,
+      return { sequence, occurredAt, label: origin, reference: 'File ' + fileRef, transaction: session, ...(undoRef && {undoRef}),
         detail: dirty ? 'Changed' : 'Clean' };
     }
     if (typeof transactionId !== 'string' || !/^gd_approval_[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(transactionId)
