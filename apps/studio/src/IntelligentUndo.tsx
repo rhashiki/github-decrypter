@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { planUndo, type UndoPlan } from './intelligent-undo.js';
+import { decodeUndoBundle, type UndoReference, planUndo, type UndoPlan } from './intelligent-undo.js';
 import { compareExplicitTexts, unifiedDiffPreview, DIFF_VIEWER_MAX_CHARACTERS } from './diff-viewer-model.js';
 import './intelligent-undo.css';
 
@@ -16,7 +16,7 @@ const reasons = {
 };
 type Input = { text: string; name: string };
 
-export function IntelligentUndo() {
+export function IntelligentUndo({expected}: {expected?: UndoReference}) {
   const [inputs, setInputs] = useState<(Input | undefined)[]>([]);
   const [plan, setPlan] = useState<UndoPlan>();
   const [busy, setBusy] = useState(false);
@@ -42,6 +42,18 @@ export function IntelligentUndo() {
       next[i] = undefined;
       reset(next);
       setError('Choose a UTF-8 text file up to 100,000 characters.');
+    } finally { setBusy(false); }
+  }
+  async function importBundle(file: File) {
+    setBusy(true);
+    setError('');
+    setPlan(undefined);
+    try {
+      if (file.size > 1_801_000) throw new Error();
+      const raw = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+      reset(decodeUndoBundle(raw, expected));
+    } catch {
+      setError(expected ? 'Choose an Axis bundle matching this transaction and file.' : 'Choose a valid Axis undo JSON bundle with three UTF-8 text versions.');
     } finally { setBusy(false); }
   }
   function preview() {
@@ -71,15 +83,25 @@ export function IntelligentUndo() {
       </div>
     </header>
     <div className="diffv-toolbar">
-      <button type="button" disabled={busy || inputs.some(Boolean)}
-        onClick={() => reset(sample.map(text => ({text, name: 'Example'})))}>Try example</button>
+      <label className="diffv-file">Import transaction
+        <input type="file" accept=".json" disabled={busy || inputs.some(Boolean)}
+          aria-label="Import transaction" onChange={event => {
+            const file = event.currentTarget.files?.[0];
+            event.currentTarget.value = '';
+            if (file) void importBundle(file);
+          }}/>
+      </label>
+      {!expected && <button type="button" disabled={busy || inputs.some(Boolean)}
+        onClick={() => reset(sample.map(text => ({text, name: 'Example'})))}>Try example</button>}
       <button type="button" disabled={busy} onClick={() => reset([])}>Clear all</button>
     </div>
+    {inputs.some(input => input?.name.startsWith('Imported · ')) &&
+      <p>Imported copies are unverified. Check the versions and refresh Current if the file changed.</p>}
     {fields.map((field,i) => <div key={field} className="diffv-side">
       <div className="diffv-side-heading">
         <label htmlFor={'undo78-' + i}>{i+1} · {field}</label>
         <label className="diffv-file">Choose file
-          <input type="file" disabled={busy} aria-label={'Choose ' + field + ' file'} onChange={event => {
+          <input type="file" disabled={busy || (!!expected && (i !== 2 || !inputs[0]))} aria-label={'Choose ' + field + ' file'} onChange={event => {
             const file = event.currentTarget.files?.[0];
             event.currentTarget.value = '';
             if (file) void read(i, file);
@@ -87,10 +109,10 @@ export function IntelligentUndo() {
         </label>
       </div>
       <textarea id={'undo78-' + i} rows={3} value={inputs[i]?.text ?? ''} spellCheck={false}
-        placeholder="Paste text or choose a local file" disabled={busy}
+        placeholder={expected ? "Import the transaction first" : "Paste text or choose a local file"} disabled={busy || (!!expected && (i !== 2 || !inputs[0]))}
         maxLength={DIFF_VIEWER_MAX_CHARACTERS + 1} onChange={event => update(i,event.target.value)}/>
       <div className="diffv-name">{inputs[i] ? inputs[i]!.name + ' · ' + inputs[i]!.text.length + ' characters' :
-        <button type="button" disabled={busy} onClick={() => update(i, '', 'Empty file')}>Use empty file</button>}</div>
+        <button type="button" disabled={busy || (!!expected && (i !== 2 || !inputs[0]))} onClick={() => update(i, '', 'Empty file')}>Use empty file</button>}</div>
     </div>)}
     <div className="diffv-toolbar">
       <button type="button" className="diffv-primary" disabled={!ready || busy} onClick={preview}>Preview undo</button>
